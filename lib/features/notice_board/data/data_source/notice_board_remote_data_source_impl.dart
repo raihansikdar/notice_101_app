@@ -14,19 +14,29 @@ class NoticeBoardRemoteDataSourceImpl implements NoticeBoardRemoteDataSource {
         'assets/mock/notices.json',
       );
 
-      // Convert JSON String to List
-      final List<dynamic> jsonData = jsonDecode(response);
+      // The JSON root is an object; the notice array is under `notices`.
+      final decoded = jsonDecode(response) as Map<String, dynamic>;
+      final jsonData = decoded['notices'] as List<dynamic>;
+
 
       // Convert JSON to Model
-      return jsonData
+      final notices = jsonData
           .map((json) => NoticeBoardModel.fromJson(json))
           .toList();
 
+      if (unreadOnly) {
+        return notices.where((notice) => notice.isRead != true).toList();
+      }
+
+      log('Notices: $notices');
+
+      return notices;
+
     }catch(e,stackTrace){
-      log('Error in getAllCategory: $e');
+      log('Error in getAllNotices: $e');
       log('StackTrace: $stackTrace');
 
-      throw Exception('Something went wrong while fetching categories');
+      throw Exception('Something went wrong while fetching notices');
     }
   }
 

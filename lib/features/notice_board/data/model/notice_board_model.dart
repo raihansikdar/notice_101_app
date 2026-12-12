@@ -74,11 +74,17 @@ abstract class NoticeBoardModel with _$NoticeBoardModel {
       {
         String? id,
         String? category,
+        @JsonKey(name: 'title_en')
         String? titleEn,
+        @JsonKey(name: 'title_bn')
         String? titleBn,
+        @JsonKey(name: 'body_en')
         String? bodyEn,
+        @JsonKey(name: 'body_bn')
         String? bodyBn,
+        @JsonKey(name: 'published_at')
         String? publishedAt,
+        @JsonKey(name: 'is_read')
         bool? isRead,
       }) = _NoticeBoardModel;
 

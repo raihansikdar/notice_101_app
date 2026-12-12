@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NoticeBoardModel {
 
- String? get id; String? get category; String? get titleEn; String? get titleBn; String? get bodyEn; String? get bodyBn; String? get publishedAt; bool? get isRead;
+ String? get id; String? get category;@JsonKey(name: 'title_en') String? get titleEn;@JsonKey(name: 'title_bn') String? get titleBn;@JsonKey(name: 'body_en') String? get bodyEn;@JsonKey(name: 'body_bn') String? get bodyBn;@JsonKey(name: 'published_at') String? get publishedAt;@JsonKey(name: 'is_read') bool? get isRead;
 /// Create a copy of NoticeBoardModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $NoticeBoardModelCopyWith<$Res>  {
   factory $NoticeBoardModelCopyWith(NoticeBoardModel value, $Res Function(NoticeBoardModel) _then) = _$NoticeBoardModelCopyWithImpl;
 @useResult
 $Res call({
- String? id, String? category, String? titleEn, String? titleBn, String? bodyEn, String? bodyBn, String? publishedAt, bool? isRead
+ String? id, String? category,@JsonKey(name: 'title_en') String? titleEn,@JsonKey(name: 'title_bn') String? titleBn,@JsonKey(name: 'body_en') String? bodyEn,@JsonKey(name: 'body_bn') String? bodyBn,@JsonKey(name: 'published_at') String? publishedAt,@JsonKey(name: 'is_read') bool? isRead
 });
 
 
@@ -166,7 +166,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  String? category,  String? titleEn,  String? titleBn,  String? bodyEn,  String? bodyBn,  String? publishedAt,  bool? isRead)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  String? category, @JsonKey(name: 'title_en')  String? titleEn, @JsonKey(name: 'title_bn')  String? titleBn, @JsonKey(name: 'body_en')  String? bodyEn, @JsonKey(name: 'body_bn')  String? bodyBn, @JsonKey(name: 'published_at')  String? publishedAt, @JsonKey(name: 'is_read')  bool? isRead)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NoticeBoardModel() when $default != null:
 return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn,_that.bodyBn,_that.publishedAt,_that.isRead);case _:
@@ -187,7 +187,7 @@ return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  String? category,  String? titleEn,  String? titleBn,  String? bodyEn,  String? bodyBn,  String? publishedAt,  bool? isRead)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  String? category, @JsonKey(name: 'title_en')  String? titleEn, @JsonKey(name: 'title_bn')  String? titleBn, @JsonKey(name: 'body_en')  String? bodyEn, @JsonKey(name: 'body_bn')  String? bodyBn, @JsonKey(name: 'published_at')  String? publishedAt, @JsonKey(name: 'is_read')  bool? isRead)  $default,) {final _that = this;
 switch (_that) {
 case _NoticeBoardModel():
 return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn,_that.bodyBn,_that.publishedAt,_that.isRead);case _:
@@ -207,7 +207,7 @@ return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  String? category,  String? titleEn,  String? titleBn,  String? bodyEn,  String? bodyBn,  String? publishedAt,  bool? isRead)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  String? category, @JsonKey(name: 'title_en')  String? titleEn, @JsonKey(name: 'title_bn')  String? titleBn, @JsonKey(name: 'body_en')  String? bodyEn, @JsonKey(name: 'body_bn')  String? bodyBn, @JsonKey(name: 'published_at')  String? publishedAt, @JsonKey(name: 'is_read')  bool? isRead)?  $default,) {final _that = this;
 switch (_that) {
 case _NoticeBoardModel() when $default != null:
 return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn,_that.bodyBn,_that.publishedAt,_that.isRead);case _:
@@ -222,17 +222,17 @@ return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn
 @JsonSerializable()
 
 class _NoticeBoardModel implements NoticeBoardModel {
-   _NoticeBoardModel({this.id, this.category, this.titleEn, this.titleBn, this.bodyEn, this.bodyBn, this.publishedAt, this.isRead});
+   _NoticeBoardModel({this.id, this.category, @JsonKey(name: 'title_en') this.titleEn, @JsonKey(name: 'title_bn') this.titleBn, @JsonKey(name: 'body_en') this.bodyEn, @JsonKey(name: 'body_bn') this.bodyBn, @JsonKey(name: 'published_at') this.publishedAt, @JsonKey(name: 'is_read') this.isRead});
   factory _NoticeBoardModel.fromJson(Map<String, dynamic> json) => _$NoticeBoardModelFromJson(json);
 
 @override final  String? id;
 @override final  String? category;
-@override final  String? titleEn;
-@override final  String? titleBn;
-@override final  String? bodyEn;
-@override final  String? bodyBn;
-@override final  String? publishedAt;
-@override final  bool? isRead;
+@override@JsonKey(name: 'title_en') final  String? titleEn;
+@override@JsonKey(name: 'title_bn') final  String? titleBn;
+@override@JsonKey(name: 'body_en') final  String? bodyEn;
+@override@JsonKey(name: 'body_bn') final  String? bodyBn;
+@override@JsonKey(name: 'published_at') final  String? publishedAt;
+@override@JsonKey(name: 'is_read') final  bool? isRead;
 
 /// Create a copy of NoticeBoardModel
 /// with the given fields replaced by the non-null parameter values.
@@ -269,7 +269,7 @@ abstract mixin class _$NoticeBoardModelCopyWith<$Res> implements $NoticeBoardMod
   factory _$NoticeBoardModelCopyWith(_NoticeBoardModel value, $Res Function(_NoticeBoardModel) _then) = __$NoticeBoardModelCopyWithImpl;
 @override @useResult
 $Res call({
- String? id, String? category, String? titleEn, String? titleBn, String? bodyEn, String? bodyBn, String? publishedAt, bool? isRead
+ String? id, String? category,@JsonKey(name: 'title_en') String? titleEn,@JsonKey(name: 'title_bn') String? titleBn,@JsonKey(name: 'body_en') String? bodyEn,@JsonKey(name: 'body_bn') String? bodyBn,@JsonKey(name: 'published_at') String? publishedAt,@JsonKey(name: 'is_read') bool? isRead
 });
 
 

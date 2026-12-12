@@ -10,22 +10,22 @@ _NoticeBoardModel _$NoticeBoardModelFromJson(Map<String, dynamic> json) =>
     _NoticeBoardModel(
       id: json['id'] as String?,
       category: json['category'] as String?,
-      titleEn: json['titleEn'] as String?,
-      titleBn: json['titleBn'] as String?,
-      bodyEn: json['bodyEn'] as String?,
-      bodyBn: json['bodyBn'] as String?,
-      publishedAt: json['publishedAt'] as String?,
-      isRead: json['isRead'] as bool?,
+      titleEn: json['title_en'] as String?,
+      titleBn: json['title_bn'] as String?,
+      bodyEn: json['body_en'] as String?,
+      bodyBn: json['body_bn'] as String?,
+      publishedAt: json['published_at'] as String?,
+      isRead: json['is_read'] as bool?,
     );
 
 Map<String, dynamic> _$NoticeBoardModelToJson(_NoticeBoardModel instance) =>
     <String, dynamic>{
       'id': instance.id,
       'category': instance.category,
-      'titleEn': instance.titleEn,
-      'titleBn': instance.titleBn,
-      'bodyEn': instance.bodyEn,
-      'bodyBn': instance.bodyBn,
-      'publishedAt': instance.publishedAt,
-      'isRead': instance.isRead,
+      'title_en': instance.titleEn,
+      'title_bn': instance.titleBn,
+      'body_en': instance.bodyEn,
+      'body_bn': instance.bodyBn,
+      'published_at': instance.publishedAt,
+      'is_read': instance.isRead,
     };
