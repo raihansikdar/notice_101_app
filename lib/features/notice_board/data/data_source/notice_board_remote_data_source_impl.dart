@@ -12,7 +12,7 @@ class NoticeBoardRemoteDataSourceImpl implements NoticeBoardRemoteDataSource {
 
   @override
   Future<List<NoticeBoardModel>> getAllNotices({bool unreadOnly = false}) async {
-    try{
+    try {
       final response = await _dio.get<Map<String, dynamic>>(
         '/notices',
         queryParameters: unreadOnly ? {'filter': 'unread'} : null,
@@ -33,13 +33,16 @@ class NoticeBoardRemoteDataSourceImpl implements NoticeBoardRemoteDataSource {
   }
 
   @override
-  Future<int> markAllRead() {
-    throw UnimplementedError();
+  Future<int> markAllRead() async {
+    final response = await _dio.post<Map<String, dynamic>>('/notices/read-all');
+    return response.data?['updated'] as int? ?? 0;
   }
 
   @override
-  Future<NoticeBoardModel> markAsRead(String id) {
-    throw UnimplementedError();
+  Future<NoticeBoardModel> markAsRead(String id) async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/notices/${Uri.encodeComponent(id)}/read',
+    );
+    return NoticeBoardModel.fromJson(response.data ?? const {});
   }
-
 }

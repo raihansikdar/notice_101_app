@@ -14,13 +14,46 @@ class NoticeBoardScreen extends ConsumerStatefulWidget {
 class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
   String _selectedFilter = 'All';
   String? _expandedNoticeId;
-  final Set<String> _readNoticeIds = {};
 
   void _openNotice(NoticeCardData notice) {
     setState(() {
       _expandedNoticeId = _expandedNoticeId == notice.id ? null : notice.id;
-      _readNoticeIds.add(notice.id);
     });
+    if (notice.isUnread) _markNoticeRead(notice.id);
+  }
+
+  Future<void> _markNoticeRead(String id) async {
+    try {
+      await ref.read(noticeBoardProvider.notifier).markAsRead(id);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Could not save read status.'),
+          action: SnackBarAction(
+            label: 'Retry',
+            onPressed: () => _markNoticeRead(id),
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _markAllRead() async {
+    try {
+      await ref.read(noticeBoardProvider.notifier).markAllRead();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Could not save read status.'),
+          action: SnackBarAction(
+            label: 'Retry',
+            onPressed: _markAllRead,
+          ),
+        ),
+      );
+    }
   }
 
   NoticeCardData _toCardData(NoticeBoardEntity notice, int index) {
@@ -54,9 +87,12 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
           fontWeight: FontWeight.bold,
         ),
         actions: [
-          CustomText(
-            text: 'Mark all read',
-            color: AppColors.noticePrimary,
+          TextButton(
+            onPressed: _markAllRead,
+            child: CustomText(
+              text: 'Mark all read',
+              color: AppColors.noticePrimary,
+            ),
           ),
         ],
       ),
@@ -91,8 +127,7 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
                     .where((notice) {
                       switch (_selectedFilter) {
                         case 'Unread':
-                          return notice.isUnread &&
-                              !_readNoticeIds.contains(notice.id);
+                          return notice.isUnread;
                         case 'Exams':
                           return notice.category.toLowerCase() == 'exams';
                         case 'Classes':
@@ -114,8 +149,7 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
                     final notice = cardData[index];
                     return NoticeCard(
                       notice: notice,
-                      isUnread: notice.isUnread &&
-                          !_readNoticeIds.contains(notice.id),
+                      isUnread: notice.isUnread,
                       isExpanded: _expandedNoticeId == notice.id,
                       onTap: () => _openNotice(notice),
                     );

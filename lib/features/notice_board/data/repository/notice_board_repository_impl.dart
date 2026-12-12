@@ -19,4 +19,13 @@ class NoticeBoardRepositoryImpl implements NoticeBoardRepository {
     return models.map((model) => model.toEntity()).toList();
 
   }
+
+  @override
+  Future<NoticeBoardEntity> markAsRead(String id) async {
+    final model = await noticeBoardRemoteDataSource.markAsRead(id);
+    return model.toEntity();
+  }
+
+  @override
+  Future<int> markAllRead() => noticeBoardRemoteDataSource.markAllRead();
 }

@@ -18,4 +18,17 @@ class NoticeBoardEntity {
   final String? bodyBn;
   final String? publishedAt;
   final bool isRead;
+
+  NoticeBoardEntity copyWith({bool? isRead}) {
+    return NoticeBoardEntity(
+      id: id,
+      category: category,
+      titleEn: titleEn,
+      titleBn: titleBn,
+      bodyEn: bodyEn,
+      bodyBn: bodyBn,
+      publishedAt: publishedAt,
+      isRead: isRead ?? this.isRead,
+    );
+  }
 }

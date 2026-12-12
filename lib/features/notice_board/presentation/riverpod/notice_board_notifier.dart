@@ -36,6 +36,9 @@ NoticeBoardUseCase noticeBoardUseCase(Ref ref) {
 
 @riverpod
 class NoticeBoardNotifier extends _$NoticeBoardNotifier {
+  final Set<String> _markingReadIds = {};
+  bool _markingAllRead = false;
+
   @override
   Future<List<NoticeBoardEntity>> build() {
     return ref.watch(noticeBoardUseCaseProvider).call();
@@ -48,5 +51,50 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
           .read(noticeBoardUseCaseProvider)
           .call(unreadOnly: unreadOnly),
     );
+  }
+
+  Future<void> markAsRead(String id) async {
+    final currentNotices = state.value;
+    if (currentNotices == null || !_markingReadIds.add(id)) return;
+
+    final noticeIndex = currentNotices.indexWhere((notice) => notice.id == id);
+    if (noticeIndex == -1 || currentNotices[noticeIndex].isRead) {
+      _markingReadIds.remove(id);
+      return;
+    }
+
+    final previousNotices = currentNotices;
+    state = AsyncData([
+      for (final notice in currentNotices)
+        if (notice.id == id) notice.copyWith(isRead: true) else notice,
+    ]);
+
+    try {
+      await ref.read(noticeBoardUseCaseProvider).markAsRead(id);
+    } catch (_) {
+      state = AsyncData(previousNotices);
+      rethrow;
+    } finally {
+      _markingReadIds.remove(id);
+    }
+  }
+
+  Future<void> markAllRead() async {
+    final currentNotices = state.value;
+    if (currentNotices == null || _markingAllRead) return;
+
+    _markingAllRead = true;
+    state = AsyncData(
+      currentNotices.map((notice) => notice.copyWith(isRead: true)).toList(),
+    );
+
+    try {
+      await ref.read(noticeBoardUseCaseProvider).markAllRead();
+    } catch (_) {
+      state = AsyncData(currentNotices);
+      rethrow;
+    } finally {
+      _markingAllRead = false;
+    }
   }
 }
