@@ -1,9 +1,5 @@
-import 'package:go_router/go_router.dart';
-
-import 'package:notice_101_app/config/routes/routes_path.dart';
 import 'package:notice_101_app/core/core.dart';
-
-
+import 'package:notice_101_app/features/notice_board/presentation/views/screen/notice_board_screen.dart';
 class AppRouting {
   AppRouting._();
 
@@ -11,68 +7,17 @@ class AppRouting {
 
   static final GoRouter router = GoRouter(
     navigatorKey: navigatorKey,
-    initialLocation: RoutesPath.splashScreen,
+    initialLocation: RoutesPath.noticeBoardScreen,
     debugLogDiagnostics: true,
     routes: [
-      // GoRoute(
-      //   path: RoutesPath.splashScreen,
-      //   pageBuilder: (context, state) => _buildPage(
-      //     context,
-      //     state,
-      //     const SplashScreen(),
-      //   ),
-      // ),
-      //
-      // GoRoute(
-      //   path: RoutesPath.loginScreen,
-      //   pageBuilder: (context, state) => _buildPage(
-      //     context,
-      //     state,
-      //     const LoginScreen(),
-      //   ),
-      // ),
-      //
-      //
-      // GoRoute(
-      //   path: RoutesPath.dashBoardScreen,
-      //   pageBuilder: (context, state) => _buildPage(
-      //     context,
-      //     state,
-      //     const DashboardScreen(),
-      //   ),
-      // ),
-      // GoRoute(
-      //   path: RoutesPath.settingsScreen,
-      //   pageBuilder: (context, state) => _buildPage(
-      //     context,
-      //     state,
-      //     const SettingsScreen(),
-      //   ),
-      // ),
-      //
-      // GoRoute(
-      //   path: RoutesPath.newsDetailsScreen,
-      //   pageBuilder: (context, state) => _buildPage(
-      //     context,
-      //     state,
-      //     const NewsDetailsScreen(),
-      //   ),
-      // ),  GoRoute(
-      //   path: RoutesPath.newsCategoryScreen,
-      //   pageBuilder: (context, state) {
-      //
-      //     final pageType = state.extra as String;
-      //
-      //    return _buildPage(
-      //       context,
-      //       state,
-      //        NewsCategoryScreen(pageType: pageType,),
-      //     );
-      //
-      //   }
-      // ),
-
-
+      GoRoute(
+        path: RoutesPath.noticeBoardScreen,
+        pageBuilder: (context, state) => _buildPage(
+          context,
+          state,
+          const NoticeBoardScreen(),
+        ),
+      ),
     ],
   );
 

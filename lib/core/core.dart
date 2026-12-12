@@ -1,6 +1,6 @@
 // Common imports used across application features.
 // Import this file when a widget needs the shared Flutter and app APIs below.
-export 'package:material_ui/material_ui.dart';
+export 'package:flutter/material.dart';
 export 'package:flutter_svg/flutter_svg.dart';
 export 'package:gap/gap.dart';
 export 'package:flutter_screenutil/flutter_screenutil.dart';
