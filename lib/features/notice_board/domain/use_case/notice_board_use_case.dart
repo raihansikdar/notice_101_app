@@ -6,8 +6,8 @@ class NoticeBoardUseCase {
 
   NoticeBoardUseCase(this.noticeBoardRepository);
 
-  Future<List<NoticeBoardEntity>>call(){
-    return noticeBoardRepository.getAllNotice();
+  Future<List<NoticeBoardEntity>> call({bool unreadOnly = false}) {
+    return noticeBoardRepository.getAllNotices(unreadOnly: unreadOnly);
   }
 
 }

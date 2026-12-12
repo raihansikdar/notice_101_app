@@ -10,9 +10,11 @@ class NoticeBoardRepositoryImpl implements NoticeBoardRepository {
   NoticeBoardRepositoryImpl(this.noticeBoardRemoteDataSource);
 
   @override
-  Future<List<NoticeBoardEntity>> getAllNotice() async{
+  Future<List<NoticeBoardEntity>> getAllNotices({bool unreadOnly = false}) async {
 
-    final models = await noticeBoardRemoteDataSource.getAllNotices();
+    final models = await noticeBoardRemoteDataSource.getAllNotices(
+      unreadOnly: unreadOnly,
+    );
 
     return models.map((model) => model.toEntity()).toList();
 

@@ -11,9 +11,9 @@ class NoticeBoardNotifier extends StateNotifier<AsyncValue<List<NoticeBoardEntit
 
   final NoticeBoardUseCase _noticeBoardUseCase;
 
-  Future<void> getNoticeBoardData() async {
+  Future<void> getNoticeBoardData({bool unreadOnly = false}) async {
     try {
-      final notices = await _noticeBoardUseCase();
+      final notices = await _noticeBoardUseCase(unreadOnly: unreadOnly);
       state = AsyncData(notices);
     } catch (error, stackTrace) {
       state = AsyncError(error, stackTrace);
