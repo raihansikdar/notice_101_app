@@ -14,10 +14,16 @@ class AppColors {
   static const Color reportIssueButtonColor = Color(0xFFFFD587);
   static const Color downloadButtonColor = Color(0xFF4C3DEE);
 
+  // Notice board palette from the assessment brief
+  static const Color noticePrimary = Color(0xFF0891B2);
+  static const Color noticeSurface = Color(0xFFE6F6FA);
+  static const Color noticeText = Color(0xFF0F2530);
+  static const Color noticeError = Color(0xFFE5484D);
+
   // Light theme colors
   static const Color lightBackground = Color(0xFFFFFFFF);
   //static const Color lightBackground = Color(0xFFF7F8FA);
-  static const Color lightTextPrimaryColor = Color(0xFF000000);
+  static const Color lightTextPrimaryColor =  noticeText;
   static const Color lightTextSecondaryColor = Color(0xFF9da5a3);
   static const Color lightButtonBackgroundColor = primary;
   static const Color lightButtonBorderColor = Color(0xFF00563F);
@@ -33,7 +39,7 @@ class AppColors {
 
   // Dark theme colors
   static const Color darkBackground = Color(0xFF121516);
-  static const Color darkTextPrimary = Color(0xFFFFFFFF);
+  static const Color darkTextPrimary = noticeSurface;
   static const Color darkTextSecondary = Color(0xFFB3B3B3);
   static const Color darkButtonBackgroundColor = primary;
   static const Color darkButtonBorderColor = Color(0xFF008966);

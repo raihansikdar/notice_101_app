@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:notice_101_app/application/application.dart';
@@ -5,6 +6,7 @@ import 'package:notice_101_app/core/core.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -15,13 +17,8 @@ void main() async {
     debugPrint = (String? message, {int? wrapWidth}) {};
   }
 
-  // await LocalStorage.getThemeMode();
-  // await LocalStorage.getLangCode();
-  // await LocalStorage.getFontSizeIndex();
-  // await LocalStorage.getTtsVoiceName();
-  // await LocalStorage.getFlutterTtsVoiceName();
-  // await LocalStorage.getTtsEngine();
-  // await LocalStorage.getHomeShowCase();
+   await LocalStorage.getThemeMode();
+   await LocalStorage.getLangCode();
 
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
@@ -38,7 +35,12 @@ void main() async {
   );
 
   runApp(
-    ProviderScope(child: const Notice101App()
+    EasyLocalization(
+      supportedLocales: const [Locale('en'), Locale('bn')],
+      path: 'assets/translations',
+      fallbackLocale: const Locale('en'),
+      useOnlyLangCode: true,
+      child: const ProviderScope(child: Notice101App()),
     ),
   );
 }
