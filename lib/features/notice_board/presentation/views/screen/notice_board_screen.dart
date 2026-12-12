@@ -1,6 +1,6 @@
 import 'package:notice_101_app/core/core.dart';
 import 'package:notice_101_app/features/notice_board/domain/entities/notice_board_entities.dart';
-import 'package:notice_101_app/features/notice_board/presentation/riverpod/notice_board_provider.dart';
+import 'package:notice_101_app/features/notice_board/presentation/riverpod/notice_board_notifier.dart';
 import 'package:notice_101_app/features/notice_board/presentation/views/widgets/notice_card.dart';
 import 'package:notice_101_app/features/notice_board/presentation/views/widgets/notice_filter_chips.dart';
 
