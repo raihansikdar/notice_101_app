@@ -1,1 +1,13 @@
-// TODO: Define UseCase
+import 'package:notice_101_app/features/notice_board/domain/entities/notice_board_entities.dart';
+import 'package:notice_101_app/features/notice_board/domain/repository/notice_board_repository.dart';
+
+class NoticeBoardUseCase {
+  final NoticeBoardRepository noticeBoardRepository;
+
+  NoticeBoardUseCase(this.noticeBoardRepository);
+
+  Future<List<NoticeBoardEntity>>call(){
+    return noticeBoardRepository.getAllNotice();
+  }
+
+}

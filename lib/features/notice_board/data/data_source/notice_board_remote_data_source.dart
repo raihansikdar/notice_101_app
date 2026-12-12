@@ -1,7 +1,7 @@
 import '../model/notice_board_model.dart';
 
 abstract  class NoticeBoardRemoteDataSource {
-  Future<List<NoticeBoardModel>> getNotices({bool unreadOnly = false});
+  Future<List<NoticeBoardModel>> getAllNotices({bool unreadOnly = false});
 
   Future<NoticeBoardModel> markAsRead(String id);
 

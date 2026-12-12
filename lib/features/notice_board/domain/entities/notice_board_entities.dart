@@ -1,1 +1,21 @@
-// TODO: Define entity fields
+class NoticeBoardEntity {
+  const NoticeBoardEntity({
+    this.id,
+    this.category,
+    this.titleEn,
+    this.titleBn,
+    this.bodyEn,
+    this.bodyBn,
+    this.publishedAt,
+    this.isRead = false,
+  });
+
+  final String? id;
+  final String? category;
+  final String? titleEn;
+  final String? titleBn;
+  final String? bodyEn;
+  final String? bodyBn;
+  final String? publishedAt;
+  final bool isRead;
+}

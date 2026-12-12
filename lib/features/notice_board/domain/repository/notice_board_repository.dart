@@ -1,2 +1,5 @@
+import 'package:notice_101_app/features/notice_board/domain/entities/notice_board_entities.dart';
+
 abstract class NoticeBoardRepository {
+  Future<List<NoticeBoardEntity>>getAllNotice();
 }
