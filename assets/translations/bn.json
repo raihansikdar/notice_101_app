@@ -1,4 +1,4 @@
-﻿{
+{
   "app_name": "নোটিশ ১০১",
   "language_english": "ইংরেজি",
   "language_bangla": "বাংলা",
@@ -36,6 +36,9 @@
     "dark": "ডার্ক",
     "language": "ভাষা",
     "english": "ইংরেজি",
-    "bangla": "বাংলা"
+    "bangla": "বাংলা",
+    "empty_state_preview": "খালি অবস্থা প্রিভিউ",
+    "empty_state_preview_on": "খালি অবস্থা দেখানো হচ্ছে",
+    "empty_state_preview_off": "খালি অবস্থা দেখতে সুইচ চালু করুন"
   }
 }

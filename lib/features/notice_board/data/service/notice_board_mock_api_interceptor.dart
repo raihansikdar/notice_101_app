@@ -13,6 +13,7 @@ class NoticeBoardMockApiInterceptor extends Interceptor {
   static bool debugFailNextSave = const bool.fromEnvironment(
     'NOTICE_FAIL_NEXT_SAVE',
   );
+  static bool debugReturnEmptyNotices = false;
   static bool debugUseFiveSecondLoadDelay = const bool.fromEnvironment(
     'NOTICE_LONG_LOADING',
     defaultValue: true,
@@ -59,7 +60,9 @@ class NoticeBoardMockApiInterceptor extends Interceptor {
           return;
         }
 
-        final filteredNotices = options.queryParameters['filter'] == 'unread'
+        final filteredNotices = debugReturnEmptyNotices
+            ? <Map<String, dynamic>>[]
+            : options.queryParameters['filter'] == 'unread'
             ? notices.where((notice) => notice['is_read'] != true).toList()
             : notices;
 
@@ -69,8 +72,8 @@ class NoticeBoardMockApiInterceptor extends Interceptor {
             statusCode: 200,
             data: {
               'server_time': DateTime.now().toIso8601String(),
-             // 'notices': filteredNotices,
-              'notices': <Map<String, dynamic>>[],
+              'notices': filteredNotices,
+              //'notices': <Map<String, dynamic>>[],
             },
           ),
         );

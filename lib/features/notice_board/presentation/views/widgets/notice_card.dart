@@ -48,7 +48,7 @@ class NoticeCard extends StatelessWidget {
 
     return Material(
       color: context.colors.cardColor,
-      borderRadius: BorderRadius.circular(16.r),
+      borderRadius: BorderRadius.circular(0.r),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(16.r),

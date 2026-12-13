@@ -26,6 +26,9 @@ class NoticeFilterChips extends StatelessWidget {
           runSpacing: 4.h,
           children: filters.map((filter) {
             final selected = selectedFilter == filter;
+            final labelColor = selected
+                ? AppColors.whiteColor
+                : context.colors.textSecondaryColor;
             final label = filter == 'unread'
                 ? Row(
                     mainAxisSize: MainAxisSize.min,
@@ -33,6 +36,9 @@ class NoticeFilterChips extends StatelessWidget {
                       CustomText(
                         text: 'notice_board.filters.$filter'.tr(),
                         maxLines: 1,
+                        color: labelColor,
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w600,
                       ),
                       Gap(6.w),
                       CustomContainerComponent(
@@ -59,6 +65,9 @@ class NoticeFilterChips extends StatelessWidget {
                 : CustomText(
                     text: 'notice_board.filters.$filter'.tr(),
                     maxLines: 1,
+                    color: labelColor,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
                   );
 
             return ChoiceChip(

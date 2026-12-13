@@ -21,6 +21,7 @@ flutter run
 - Dio mock API backed by `assets/mock/notices.json`; no real server or API key is required.
 - Pull-to-refresh, shimmer loading placeholders, retryable errors, and empty states.
 - Drawer controls for light/dark theme and English/Bangla language.
+- Drawer preview toggle to show the empty state from an empty mock API response and restore the notices afterward.
 
 ## Design and technical decisions
 

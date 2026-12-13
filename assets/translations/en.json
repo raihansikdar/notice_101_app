@@ -36,6 +36,9 @@
     "dark": "Dark",
     "language": "Language",
     "english": "English",
-    "bangla": "Bangla"
+    "bangla": "Bangla",
+    "empty_state_preview": "Empty-state preview",
+    "empty_state_preview_on": "Empty state is showing",
+    "empty_state_preview_off": "Switch on to show empty state"
   }
 }

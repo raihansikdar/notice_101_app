@@ -18,9 +18,18 @@ class NoticeBoardScreen extends ConsumerStatefulWidget {
 class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
   String _selectedFilter = 'all';
   String? _expandedNoticeId;
+  bool _emptyStatePreview = false;
 
   Future<void> _refreshNotices() {
     return ref.read(noticeBoardProvider.notifier).getNoticeBoardData();
+  }
+
+  Future<void> _setEmptyStatePreview(bool enabled) async {
+    setState(() {
+      _emptyStatePreview = enabled;
+      if (enabled) _selectedFilter = 'all';
+    });
+    await ref.read(noticeBoardProvider.notifier).setEmptyStatePreview(enabled);
   }
 
   void _openNotice(NoticeCardData notice) {
@@ -120,7 +129,10 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
         noticesState.value?.where((notice) => !notice.isRead).length ?? 0;
 
     return Scaffold(
-      drawer: const NoticeSettingsDrawer(),
+      drawer: NoticeSettingsDrawer(
+        isEmptyStatePreview: _emptyStatePreview,
+        onEmptyStatePreviewChanged: _setEmptyStatePreview,
+      ),
       appBar: AppBar(
         title: CustomText(
           text: 'notice_board.title'.tr(),

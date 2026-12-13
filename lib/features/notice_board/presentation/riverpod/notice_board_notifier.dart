@@ -58,6 +58,11 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
     );
   }
 
+  Future<void> setEmptyStatePreview(bool enabled) async {
+    NoticeBoardMockApiInterceptor.debugReturnEmptyNotices = enabled;
+    await getNoticeBoardData();
+  }
+
   Future<void> markAsRead(String id) async {
     final currentNotices = state.value;
     if (currentNotices == null || _markingAllRead || !_markingReadIds.add(id)) {
