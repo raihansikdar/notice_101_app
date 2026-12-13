@@ -16,6 +16,7 @@ class AppTheme {
       AppThemeColors(
         primaryColor: AppColors.primary,
         backgroundColor: AppColors.lightBackground,
+        emptyStateSurfaceColor: AppColors.lightEmptyStateSurfaceColor,
         textPrimaryColor: AppColors.lightTextPrimaryColor,
         textSecondaryColor: AppColors.lightTextSecondaryColor,
         cardColor: AppColors.lightCardColor,
@@ -45,6 +46,7 @@ class AppTheme {
       AppThemeColors(
         primaryColor: AppColors.primary,
         backgroundColor: AppColors.darkBackground,
+        emptyStateSurfaceColor: AppColors.darkEmptyStateSurfaceColor,
         textPrimaryColor: AppColors.darkTextPrimary,
         textSecondaryColor: AppColors.darkTextSecondary,
         cardColor: AppColors.darkCardColor,

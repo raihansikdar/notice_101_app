@@ -30,33 +30,36 @@ class NoticeFilterChips extends StatelessWidget {
                 ? Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text('notice_board.filters.$filter'.tr()),
+                      CustomText(
+                        text: 'notice_board.filters.$filter'.tr(),
+                        maxLines: 1,
+                      ),
                       Gap(6.w),
-                      Container(
+                      CustomContainerComponent(
+                        backgroundColor: selected
+                            ? AppColors.whiteColor.withValues(alpha: 0.2)
+                            : AppColors.noticePrimary.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(20.r),
                         padding: EdgeInsets.symmetric(
                           horizontal: 7.w,
                           vertical: 2.h,
                         ),
-                        decoration: BoxDecoration(
+                        child: CustomText(
+                          text: '$unreadCount',
+                          maxLines: 1,
                           color: selected
-                              ? AppColors.whiteColor.withValues(alpha: 0.2)
-                              : AppColors.noticePrimary.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(20.r),
-                        ),
-                        child: Text(
-                          '$unreadCount',
-                          style: TextStyle(
-                            color: selected
-                                ? AppColors.whiteColor
-                                : AppColors.noticePrimary,
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w700,
-                          ),
+                              ? AppColors.whiteColor
+                              : AppColors.noticePrimary,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ],
                   )
-                : Text('notice_board.filters.$filter'.tr());
+                : CustomText(
+                    text: 'notice_board.filters.$filter'.tr(),
+                    maxLines: 1,
+                  );
 
             return ChoiceChip(
               label: label,

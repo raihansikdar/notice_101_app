@@ -358,6 +358,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "5.15.1"
+  flutter_gen_runner:
+    dependency: "direct dev"
+    description:
+      name: flutter_gen_runner
+      sha256: e87140908afdeebbfa8aab8c9a0f036676f4d474f3e0a819ccc5a5e8db0e4469
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.15.1"
   flutter_lints:
     dependency: "direct dev"
     description:

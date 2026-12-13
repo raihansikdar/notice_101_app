@@ -40,7 +40,7 @@ NoticeBoardMockApiInterceptor.debugFailNextSave = true;
 NoticeBoardMockApiInterceptor.debugUseFiveSecondLoadDelay = true;
 ```
 
-The fail-next flags reset after one matching request. The five-second delay stays enabled until set back to `false`; normal load delay is 500 ms. For a fresh run, the same switches can be set with `--dart-define=NOTICE_FAIL_NEXT_LOAD=true`, `--dart-define=NOTICE_FAIL_NEXT_SAVE=true`, and `--dart-define=NOTICE_LONG_LOADING=true`.
+The fail-next flags reset after one matching request. The five-second delay is enabled by default; set `debugUseFiveSecondLoadDelay = false` to use the normal 500 ms delay. For a fresh run, the fail-once switches can be set with `--dart-define=NOTICE_FAIL_NEXT_LOAD=true` and `--dart-define=NOTICE_FAIL_NEXT_SAVE=true`. The load-delay default can be overridden with `--dart-define=NOTICE_LONG_LOADING=false`.
 
 ## Scope and future work
 

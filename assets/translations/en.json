@@ -24,7 +24,9 @@
     },
     "empty": {
       "caught_up": "You're all caught up",
-      "no_notices": "No notices found."
+      "no_notices": "No notices found.",
+      "no_notices_title": "No notices yet",
+      "no_notices_body": "New notices from your school show up here"
     }
   },
   "settings": {

@@ -64,13 +64,13 @@ class NoticeCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Container(
+                  CustomContainerComponent(
                     width: 42.w,
                     height: 42.w,
-                    decoration: BoxDecoration(
-                      color: AppColors.noticePrimary.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(12.r),
+                    backgroundColor: AppColors.noticePrimary.withValues(
+                      alpha: 0.14,
                     ),
+                    borderRadius: BorderRadius.circular(12.r),
                     child: Icon(
                       notice.icon,
                       size: 22.sp,
@@ -82,41 +82,36 @@ class NoticeCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          title,
+                        CustomText(
+                          text: title,
                           maxLines: isExpanded ? null : 2,
-                          overflow: isExpanded ? null : TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: isUnread
-                                ? context.colors.textPrimaryColor
-                                : context.colors.textSecondaryColor,
-                            fontSize: 16.sp,
-                            height: 1.2,
-                            fontWeight: FontWeight.w700,
-                          ),
+                          overflow: TextOverflow.ellipsis,
+                          color: isUnread
+                              ? context.colors.textPrimaryColor
+                              : context.colors.textSecondaryColor,
+                          fontSize: 16.sp,
+                          height: 1.2,
+                          fontWeight: FontWeight.w700,
                         ),
                         Gap(3.h),
-                        Text(
-                          '${notice.publishedAt} \u00B7 $category',
+                        CustomText(
+                          text: '${notice.publishedAt} \u00B7 $category',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: context.colors.textSecondaryColor,
-                            fontSize: 14.sp,
-                          ),
+                          color: context.colors.textSecondaryColor,
+                          fontSize: 14.sp,
                         ),
                       ],
                     ),
                   ),
                   if (isUnread) ...[
                     Gap(8.w),
-                    Text(
-                      'notice_board.new_badge'.tr(),
-                      style: TextStyle(
-                        color: AppColors.noticePrimary,
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
+                    CustomText(
+                      text: 'notice_board.new_badge'.tr(),
+                      maxLines: 1,
+                      color: AppColors.noticePrimary,
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w700,
                     ),
                   ],
                 ],
@@ -129,13 +124,12 @@ class NoticeCard extends StatelessWidget {
                     color: context.colors.cardBorderColor,
                   ),
                 ),
-                Text(
-                  body,
-                  style: TextStyle(
-                    color: context.colors.textPrimaryColor,
-                    fontSize: 14.sp,
-                    height: 1.45,
-                  ),
+                CustomText(
+                  text: body,
+                  maxLines: null,
+                  color: context.colors.textPrimaryColor,
+                  fontSize: 14.sp,
+                  height: 1.45,
                 ),
               ],
             ],

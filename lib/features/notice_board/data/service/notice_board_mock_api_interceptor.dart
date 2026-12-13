@@ -15,6 +15,7 @@ class NoticeBoardMockApiInterceptor extends Interceptor {
   );
   static bool debugUseFiveSecondLoadDelay = const bool.fromEnvironment(
     'NOTICE_LONG_LOADING',
+    defaultValue: true,
   );
 
   List<Map<String, dynamic>>? _notices;
@@ -68,7 +69,8 @@ class NoticeBoardMockApiInterceptor extends Interceptor {
             statusCode: 200,
             data: {
               'server_time': DateTime.now().toIso8601String(),
-              'notices': filteredNotices,
+             // 'notices': filteredNotices,
+              'notices': <Map<String, dynamic>>[],
             },
           ),
         );

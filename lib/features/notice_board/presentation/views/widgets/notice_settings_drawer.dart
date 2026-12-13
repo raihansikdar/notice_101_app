@@ -16,20 +16,19 @@ class NoticeSettingsDrawer extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Container(
+            CustomContainerComponent(
+              backgroundColor: context.colors.primaryColor,
               padding: EdgeInsets.fromLTRB(20.w, 26.h, 20.w, 22.h),
-              color: context.colors.primaryColor,
               child: Row(
                 children: [
                   const Icon(Icons.tune_rounded, color: Colors.white, size: 28),
                   Gap(12.w),
-                  Text(
-                    'settings.title'.tr(),
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w700,
-                    ),
+                  CustomText(
+                    text: 'settings.title'.tr(),
+                    maxLines: 1,
+                    color: Colors.white,
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.w700,
                   ),
                 ],
               ),
@@ -39,9 +38,10 @@ class NoticeSettingsDrawer extends ConsumerWidget {
                 isDark ? Icons.dark_mode_outlined : Icons.light_mode_outlined,
                 color: context.colors.primaryColor,
               ),
-              title: Text('settings.theme'.tr()),
-              subtitle: Text(
-                isDark ? 'settings.dark'.tr() : 'settings.light'.tr(),
+              title: CustomText(text: 'settings.theme'.tr(), maxLines: 1),
+              subtitle: CustomText(
+                text: isDark ? 'settings.dark'.tr() : 'settings.light'.tr(),
+                maxLines: 1,
               ),
               trailing: const SkyThemeToggleSwitch(),
             ),
@@ -55,12 +55,11 @@ class NoticeSettingsDrawer extends ConsumerWidget {
                     color: context.colors.primaryColor,
                   ),
                   Gap(12.w),
-                  Text(
-                    'settings.language'.tr(),
-                    style: TextStyle(
-                      color: context.colors.textPrimaryColor,
-                      fontWeight: FontWeight.w600,
-                    ),
+                  CustomText(
+                    text: 'settings.language'.tr(),
+                    maxLines: 1,
+                    color: context.colors.textPrimaryColor,
+                    fontWeight: FontWeight.w600,
                   ),
                 ],
               ),

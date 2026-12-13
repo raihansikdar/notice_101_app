@@ -17,6 +17,8 @@ class AppColors {
   // Notice board palette from the assessment brief
   static const Color noticePrimary = Color(0xFF0891B2);
   static const Color noticeSurface = Color(0xFFE6F6FA);
+  static const Color lightEmptyStateSurfaceColor = noticeSurface;
+  static const Color darkEmptyStateSurfaceColor = Color(0xFF20383E);
   static const Color noticeText = Color(0xFF0F2530);
   static const Color noticeError = Color(0xFFE5484D);
 

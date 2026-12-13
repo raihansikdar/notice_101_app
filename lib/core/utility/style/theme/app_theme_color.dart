@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 class AppThemeColors extends ThemeExtension<AppThemeColors> {
   final Color primaryColor;
   final Color backgroundColor;
+  final Color emptyStateSurfaceColor;
   final Color textPrimaryColor;
   final Color textSecondaryColor;
   final Color cardColor;
@@ -21,6 +22,7 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
   const AppThemeColors({
     required this.primaryColor,
     required this.backgroundColor,
+    required this.emptyStateSurfaceColor,
     required this.textPrimaryColor,
     required this.textSecondaryColor,
     required this.cardColor,
@@ -40,6 +42,7 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
   AppThemeColors copyWith({
     Color? primaryColor,
     Color? backgroundColor,
+    Color? emptyStateSurfaceColor,
     Color? textPrimaryColor,
     Color? textSecondaryColor,
     Color? cardColor,
@@ -57,6 +60,8 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     return AppThemeColors(
       primaryColor: primaryColor ?? this.primaryColor,
       backgroundColor: backgroundColor ?? this.backgroundColor,
+      emptyStateSurfaceColor:
+          emptyStateSurfaceColor ?? this.emptyStateSurfaceColor,
       textPrimaryColor: textPrimaryColor ?? this.textPrimaryColor,
       textSecondaryColor: textSecondaryColor ?? this.textSecondaryColor,
       cardColor: cardColor ?? this.cardColor,
@@ -80,6 +85,11 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     return AppThemeColors(
       primaryColor: Color.lerp(primaryColor, other.primaryColor, t)!,
       backgroundColor: Color.lerp(backgroundColor, other.backgroundColor, t)!,
+      emptyStateSurfaceColor: Color.lerp(
+        emptyStateSurfaceColor,
+        other.emptyStateSurfaceColor,
+        t,
+      )!,
       textPrimaryColor: Color.lerp(
         textPrimaryColor,
         other.textPrimaryColor,

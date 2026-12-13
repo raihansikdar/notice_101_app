@@ -5,7 +5,8 @@ import 'package:notice_101_app/features/notice_board/presentation/riverpod/notic
 import 'package:notice_101_app/features/notice_board/presentation/views/widgets/notice_card.dart';
 import 'package:notice_101_app/features/notice_board/presentation/views/widgets/notice_filter_chips.dart';
 import 'package:notice_101_app/features/notice_board/presentation/views/widgets/notice_settings_drawer.dart';
-import 'package:shimmer/shimmer.dart';
+import 'package:notice_101_app/features/notice_board/presentation/views/widgets/shimmer_widget.dart';
+import 'package:notice_101_app/features/notice_board/presentation/views/widgets/empty_screen_widget.dart';
 
 class NoticeBoardScreen extends ConsumerStatefulWidget {
   const NoticeBoardScreen({super.key});
@@ -36,7 +37,10 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('notice_board.error.save'.tr()),
+          content: CustomText(
+            text: 'notice_board.error.save'.tr(),
+            maxLines: 2,
+          ),
           action: SnackBarAction(
             label: 'notice_board.error.retry'.tr(),
             onPressed: () => _markNoticeRead(id),
@@ -53,7 +57,10 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('notice_board.error.save'.tr()),
+          content: CustomText(
+            text: 'notice_board.error.save'.tr(),
+            maxLines: 2,
+          ),
           action: SnackBarAction(
             label: 'notice_board.error.retry'.tr(),
             onPressed: _markAllRead,
@@ -82,66 +89,6 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
     );
   }
 
-  Widget _buildLoadingSkeleton(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Shimmer.fromColors(
-      baseColor: isDark ? const Color(0xFF333942) : const Color(0xFFDDE2EB),
-      highlightColor: isDark
-          ? const Color(0xFF4A515D)
-          : const Color(0xFFF2F4F8),
-      child: ListView.separated(
-        physics: const NeverScrollableScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
-        itemCount: 6,
-        separatorBuilder: (_, _) => Gap(16.h),
-        itemBuilder: (context, index) => Padding(
-          padding: EdgeInsets.symmetric(vertical: 2.h),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 36.w,
-                height: 36.w,
-                decoration: BoxDecoration(
-                  color: AppColors.whiteColor,
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-              ),
-              Gap(8.w),
-              Expanded(
-                child: Padding(
-                  padding: EdgeInsets.only(top: 5.h),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        width: 135.w,
-                        height: 9.h,
-                        decoration: BoxDecoration(
-                          color: AppColors.whiteColor,
-                          borderRadius: BorderRadius.circular(20.r),
-                        ),
-                      ),
-                      Gap(6.h),
-                      Container(
-                        width: 95.w,
-                        height: 9.h,
-                        decoration: BoxDecoration(
-                          color: AppColors.whiteColor,
-                          borderRadius: BorderRadius.circular(20.r),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildErrorState() {
     return Center(
       child: Column(
@@ -149,35 +96,16 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
         children: [
           const Icon(Icons.wifi_off_rounded, size: 36),
           Gap(10.h),
-          Text('notice_board.error.load'.tr()),
+          CustomText(
+            text: 'notice_board.error.load'.tr(),
+            maxLines: 2,
+            textAlign: TextAlign.center,
+          ),
           TextButton(
             onPressed: _refreshNotices,
-            child: Text('notice_board.error.retry'.tr()),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildEmptyState() {
-    final isUnreadFilter = _selectedFilter == 'unread';
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            isUnreadFilter ? Icons.done_all_rounded : Icons.inbox_outlined,
-            size: 40,
-            color: context.colors.textSecondaryColor,
-          ),
-          Gap(10.h),
-          Text(
-            isUnreadFilter
-                ? 'notice_board.empty.caught_up'.tr()
-                : 'notice_board.empty.no_notices'.tr(),
-            style: TextStyle(
-              color: context.colors.textSecondaryColor,
-              fontWeight: FontWeight.w600,
+            child: CustomText(
+              text: 'notice_board.error.retry'.tr(),
+              maxLines: 1,
             ),
           ),
         ],
@@ -226,7 +154,7 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
                   slivers: [
                     SliverFillRemaining(
                       hasScrollBody: true,
-                      child: _buildLoadingSkeleton(context),
+                      child: const ShimmerWidget(),
                     ),
                   ],
                 ),
@@ -264,7 +192,9 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
                       slivers: [
                         SliverFillRemaining(
                           hasScrollBody: false,
-                          child: _buildEmptyState(),
+                          child: EmptyScreenWidget(
+                            isUnreadFilter: _selectedFilter == 'unread',
+                          ),
                         ),
                       ],
                     );
