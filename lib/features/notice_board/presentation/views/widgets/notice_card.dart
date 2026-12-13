@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:notice_101_app/core/core.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class NoticeCardData {
   const NoticeCardData({
@@ -11,6 +12,7 @@ class NoticeCardData {
     required this.publishedAt,
     required this.category,
     required this.icon,
+    this.attachmentUrl,
     this.isUnread = false,
   });
 
@@ -22,6 +24,7 @@ class NoticeCardData {
   final String publishedAt;
   final String category;
   final IconData icon;
+  final String? attachmentUrl;
   final bool isUnread;
 }
 
@@ -39,6 +42,15 @@ class NoticeCard extends StatelessWidget {
   final bool isExpanded;
   final VoidCallback? onTap;
 
+  Future<void> _openAttachment() async {
+    final attachmentUrl = notice.attachmentUrl;
+    if (attachmentUrl == null) return;
+
+    final uri = Uri.tryParse(attachmentUrl);
+    if (uri == null || !uri.hasScheme) return;
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
   @override
   Widget build(BuildContext context) {
     final isBangla = Localizations.localeOf(context).languageCode == 'bn';
@@ -51,7 +63,7 @@ class NoticeCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(0.r),
       child: GestureDetector(
         onTap: onTap,
-       // borderRadius: BorderRadius.circular(16.r),
+        // borderRadius: BorderRadius.circular(16.r),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: EdgeInsets.all(12.w),
@@ -130,8 +142,37 @@ class NoticeCard extends StatelessWidget {
                   color: context.colors.textPrimaryColor,
                   fontSize: 14.sp,
                   height: 1.45,
-
                 ),
+                if (notice.attachmentUrl?.trim().isNotEmpty == true) ...[
+                  Gap(10.h),
+                  CustomContainerComponent(
+                    onTap: _openAttachment,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 7.h,
+                    ),
+                    backgroundColor: context.colors.emptyStateSurfaceColor,
+                    borderRadius: BorderRadius.circular(20.r),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.attach_file_rounded,
+                          size: 16.sp,
+                          color: AppColors.noticePrimary,
+                        ),
+                        Gap(4.w),
+                        CustomText(
+                          text: 'notice_board.attachment'.tr(),
+                          maxLines: 1,
+                          color: AppColors.noticePrimary,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ],
             ],
           ),

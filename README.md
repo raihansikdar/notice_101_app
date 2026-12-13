@@ -17,6 +17,8 @@ flutter run
 - English and Bangla UI and notice content.
 - All, Unread, Exams, and Classes filters with a live unread count.
 - Inline notice expansion and optimistic single/all read updates with rollback and retry.
+- Swipe notices to mark them read or unread, with an Undo action.
+- Expanded notices show a tappable attachment chip when a mock notice has a link.
 - Read-state persistence across restarts using `SharedPreferences`.
 - Dio mock API backed by `assets/mock/notices.json`; no real server or API key is required.
 - Pull-to-refresh, shimmer loading placeholders, retryable errors, and empty states.
@@ -45,7 +47,7 @@ The fail-next flags reset after one matching request. The five-second delay is e
 
 ## Scope and future work
 
-The optional swipe-to-read/undo interaction and attachment chips were left out. The mock API can be replaced with a real backend later. More time would go toward automated coverage for persistence, rollback, and refresh, plus accessibility and visual regression checks.
+The mock API can be replaced with a real backend later. More time would go toward automated coverage for persistence, rollback, and refresh, plus accessibility and visual regression checks.
 
 ## AI usage log
 

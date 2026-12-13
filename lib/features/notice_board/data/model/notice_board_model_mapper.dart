@@ -12,6 +12,7 @@ extension NoticeBoardModelMapper on NoticeBoardModel {
       bodyEn: bodyEn,
       bodyBn: bodyBn,
       publishedAt: publishedAt,
+      attachmentUrl: attachmentUrl,
       isRead: isRead ?? false,
     );
   }

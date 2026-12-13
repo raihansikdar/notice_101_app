@@ -77,6 +77,7 @@ abstract class NoticeBoardModel with _$NoticeBoardModel {
     @JsonKey(name: 'body_bn') String? bodyBn,
     @JsonKey(name: 'published_at') String? publishedAt,
     @JsonKey(name: 'is_read') bool? isRead,
+    @JsonKey(name: 'attachment_url') String? attachmentUrl,
   }) = _NoticeBoardModel;
 
   factory NoticeBoardModel.fromJson(Map<String, dynamic> json) =>

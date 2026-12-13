@@ -9,6 +9,9 @@ import 'package:notice_101_app/features/notice_board/presentation/views/widgets/
 import 'package:notice_101_app/features/notice_board/presentation/views/widgets/empty_screen_widget.dart';
 import 'package:notice_101_app/features/notice_board/presentation/views/widgets/offline_screen.dart';
 import 'package:notice_101_app/features/notice_board/presentation/views/widgets/notice_save_error_snack_bar.dart';
+import 'package:notice_101_app/features/notice_board/presentation/views/widgets/notice_status_undo_snack_bar.dart';
+
+import 'dart:async';
 
 class NoticeBoardScreen extends ConsumerStatefulWidget {
   const NoticeBoardScreen({super.key});
@@ -21,8 +24,10 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
   String _selectedFilter = 'all';
   String? _expandedNoticeId;
   bool _emptyStatePreview = false;
+  final Set<String> _swipedNoticeIds = {};
 
   Future<void> _refreshNotices() {
+    _swipedNoticeIds.clear();
     return ref.read(noticeBoardProvider.notifier).getNoticeBoardData();
   }
 
@@ -32,6 +37,46 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
       if (enabled) _selectedFilter = 'all';
     });
     await ref.read(noticeBoardProvider.notifier).setEmptyStatePreview(enabled);
+  }
+
+  Future<void> _handleNoticeSwipe(NoticeCardData notice) async {
+    final previousIsRead = !notice.isUnread;
+    final nextIsRead = notice.isUnread;
+    setState(() => _swipedNoticeIds.add(notice.id));
+
+    try {
+      await ref
+          .read(noticeBoardProvider.notifier)
+          .setReadStatus(notice.id, nextIsRead);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        NoticeStatusUndoSnackBar(
+          message:
+              (nextIsRead
+                      ? 'notice_board.swipe.marked_read'
+                      : 'notice_board.swipe.marked_unread')
+                  .tr(),
+          onUndo: () => unawaited(_undoNoticeSwipe(notice.id, previousIsRead)),
+        ),
+      );
+    } catch (_) {
+      if (mounted) setState(() => _swipedNoticeIds.remove(notice.id));
+      _showSaveErrorSnackBar(onRetry: () => _handleNoticeSwipe(notice));
+    }
+  }
+
+  Future<void> _undoNoticeSwipe(String id, bool previousIsRead) async {
+    try {
+      await ref
+          .read(noticeBoardProvider.notifier)
+          .setReadStatus(id, previousIsRead);
+      if (mounted) setState(() => _swipedNoticeIds.remove(id));
+    } catch (_) {
+      if (mounted) setState(() => _swipedNoticeIds.remove(id));
+      _showSaveErrorSnackBar(
+        onRetry: () => _undoNoticeSwipe(id, previousIsRead),
+      );
+    }
   }
 
   void _openNotice(NoticeCardData notice) {
@@ -73,6 +118,7 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
       bodyEn: notice.bodyEn ?? '',
       bodyBn: notice.bodyBn ?? '',
       publishedAt: notice.publishedAt ?? '',
+      attachmentUrl: notice.attachmentUrl,
       icon: switch (category.toLowerCase()) {
         'classes' => Icons.campaign_outlined,
         'exams' => Icons.assignment_outlined,
@@ -149,6 +195,7 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
                       .entries
                       .map((entry) => _toCardData(entry.value, entry.key))
                       .where((notice) {
+                        if (_swipedNoticeIds.contains(notice.id)) return false;
                         switch (_selectedFilter) {
                           case 'unread':
                             return notice.isUnread;
@@ -180,7 +227,12 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
                     physics: const AlwaysScrollableScrollPhysics(),
                     slivers: [
                       SliverPadding(
-                        padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
+                        padding: EdgeInsets.fromLTRB(
+                          16.w,
+                          0,
+                          16.w,
+                          MediaQuery.of(context).padding.bottom + 32.h,
+                        ),
                         sliver: SliverList(
                           delegate: SliverChildBuilderDelegate((
                             context,
@@ -188,11 +240,38 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
                           ) {
                             if (index.isOdd) return Gap(10.h);
                             final notice = cardData[index ~/ 2];
-                            return NoticeCard(
-                              notice: notice,
-                              isUnread: notice.isUnread,
-                              isExpanded: _expandedNoticeId == notice.id,
-                              onTap: () => _openNotice(notice),
+                            return Dismissible(
+                              key: ValueKey('notice-swipe-${notice.id}'),
+                              direction: notice.isUnread
+                                  ? DismissDirection.startToEnd
+                                  : DismissDirection.endToStart,
+                              background: CustomContainerComponent(
+                                alignment: Alignment.centerLeft,
+                                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                                backgroundColor: AppColors.noticePrimary,
+                                borderRadius: BorderRadius.circular(16.r),
+                                child: const Icon(
+                                  Icons.mark_email_read_outlined,
+                                  color: AppColors.whiteColor,
+                                ),
+                              ),
+                              secondaryBackground: CustomContainerComponent(
+                                alignment: Alignment.centerRight,
+                                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                                backgroundColor: AppColors.noticePrimary,
+                                borderRadius: BorderRadius.circular(16.r),
+                                child: const Icon(
+                                  Icons.mark_email_unread_outlined,
+                                  color: AppColors.whiteColor,
+                                ),
+                              ),
+                              onDismissed: (_) => _handleNoticeSwipe(notice),
+                              child: NoticeCard(
+                                notice: notice,
+                                isUnread: notice.isUnread,
+                                isExpanded: _expandedNoticeId == notice.id,
+                                onTap: () => _openNotice(notice),
+                              ),
                             );
                           }, childCount: cardData.length * 2 - 1),
                         ),

@@ -12,6 +12,12 @@
       "classes": "Classes"
     },
     "new_badge": "New",
+    "attachment": "Open attachment",
+    "swipe": {
+      "marked_read": "Notice marked as read",
+      "marked_unread": "Notice marked as unread",
+      "undo": "Undo"
+    },
     "categories": {
       "classes": "Classes",
       "exams": "Exams",

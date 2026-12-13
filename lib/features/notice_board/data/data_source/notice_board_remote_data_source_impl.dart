@@ -53,4 +53,13 @@ class NoticeBoardRemoteDataSourceImpl
     );
     return NoticeBoardModel.fromJson(response.data ?? const {});
   }
+
+  @override
+  Future<NoticeBoardModel> markAsUnread(String id) async {
+    await internetConnectivityCheck();
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/notices/${Uri.encodeComponent(id)}/unread',
+    );
+    return NoticeBoardModel.fromJson(response.data ?? const {});
+  }
 }

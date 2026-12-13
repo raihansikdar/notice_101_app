@@ -5,5 +5,7 @@ abstract class NoticeBoardRemoteDataSource {
 
   Future<NoticeBoardModel> markAsRead(String id);
 
+  Future<NoticeBoardModel> markAsUnread(String id);
+
   Future<int> markAllRead();
 }

@@ -64,13 +64,17 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
   }
 
   Future<void> markAsRead(String id) async {
+    await setReadStatus(id, true);
+  }
+
+  Future<void> setReadStatus(String id, bool isRead) async {
     final currentNotices = state.value;
     if (currentNotices == null || _markingAllRead || !_markingReadIds.add(id)) {
       return;
     }
 
     final noticeIndex = currentNotices.indexWhere((notice) => notice.id == id);
-    if (noticeIndex == -1 || currentNotices[noticeIndex].isRead) {
+    if (noticeIndex == -1 || currentNotices[noticeIndex].isRead == isRead) {
       _markingReadIds.remove(id);
       return;
     }
@@ -78,11 +82,16 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
     final previousIsRead = currentNotices[noticeIndex].isRead;
     state = AsyncData([
       for (final notice in currentNotices)
-        if (notice.id == id) notice.copyWith(isRead: true) else notice,
+        if (notice.id == id) notice.copyWith(isRead: isRead) else notice,
     ]);
 
     try {
-      await ref.read(noticeBoardUseCaseProvider).markAsRead(id);
+      final useCase = ref.read(noticeBoardUseCaseProvider);
+      if (isRead) {
+        await useCase.markAsRead(id);
+      } else {
+        await useCase.markAsUnread(id);
+      }
     } catch (_) {
       final latestNotices = state.value ?? currentNotices;
       state = AsyncData([

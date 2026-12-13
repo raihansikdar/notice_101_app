@@ -269,7 +269,7 @@ final class NoticeBoardNotifierProvider
 }
 
 String _$noticeBoardNotifierHash() =>
-    r'e90d435d0cb1bdb39444452d93134d6a8ccdab42';
+    r'1e60adb32c7d100f8df0ca3f91f127fec436ee36';
 
 abstract class _$NoticeBoardNotifier
     extends $AsyncNotifier<List<NoticeBoardEntity>> {

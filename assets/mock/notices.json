@@ -1,124 +1,126 @@
 {
-  "notices": [
-    {
-      "id": "n_001",
-      "category": "classes",
-      "title_en": "Class rescheduled",
-      "title_bn": "ক্লাসের সময় পরিবর্তন",
-      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
-      "body_bn": "আগামীকালের গণিত ক্লাস বিকেল ৪টার পরিবর্তে ৫টায় শুরু হবে।",
-      "published_at": "09:45:00",
-      "is_read": false
-    },
-    {
-      "id": "n_002",
-      "category": "general",
-      "title_en": "Holiday notice",
-      "title_bn": "ছুটির বিজ্ঞপ্তি",
-      "body_en": "Classes will be off on Monday for the national holiday.",
-      "body_bn": "জাতীয় ছুটির কারণে সোমবার সব ক্লাস বন্ধ থাকবে।",
-      "published_at": "11:59:59",
-      "is_read": true
-    },
-    {
-      "id": "n_003",
-      "category": "exams",
-      "title_en": "Exam reminder",
-      "title_bn": "পরীক্ষার অনুস্মারক",
-      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
-      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থেকো।",
-      "published_at": "16:00:01",
-      "is_read": false
-    },
-    {
-      "id": "n_004",
-      "category": "general",
-      "title_en": "App update available",
-      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
-      "body_en": "Update the app to get the latest fixes and features.",
-      "body_bn": "সর্বশেষ সংশোধন ও নতুন সুবিধা পেতে অ্যাপটি হালনাগাদ করো।",
-      "published_at": "17:30:00",
-      "is_read": true
-    },
-    {
-      "id": "n_005",
-      "category": "classes",
-      "title_en": "Live class recording available",
-      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
-      "body_en": "Yesterday's English class recording is now available.",
-      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন দেখা যাবে।",
-      "published_at": "19:00:00",
-      "is_read": true
-    },
-    {
-      "id": "n_006",
-      "category": "classes",
-      "title_en": "New class schedule",
-      "title_bn": "নতুন ক্লাসের সময়সূচি",
-      "body_en": "The updated class schedule starts next Sunday. Please review your timetable.",
-      "body_bn": "হালনাগাদ ক্লাসের সময়সূচি আগামী রবিবার থেকে কার্যকর হবে। সময়সূচিটি দেখে নাও।",
-      "published_at": "08:15:00",
-      "is_read": false
-    },
-    {
-      "id": "n_007",
-      "category": "exams",
-      "title_en": "Registration deadline",
-      "title_bn": "নিবন্ধনের শেষ সময়",
-      "body_en": "Exam registration closes this Thursday. Submit your form before the deadline.",
-      "body_bn": "পরীক্ষার নিবন্ধন এই বৃহস্পতিবার শেষ হবে। শেষ সময়ের আগে ফরম জমা দাও।",
-      "published_at": "09:30:00",
-      "is_read": false
-    },
-    {
-      "id": "n_008",
-      "category": "general",
-      "title_en": "Library hours updated",
-      "title_bn": "লাইব্রেরির সময় পরিবর্তন",
-      "body_en": "The library will remain open until 6 PM during exam week.",
-      "body_bn": "পরীক্ষার সপ্তাহে লাইব্রেরি সন্ধ্যা ৬টা পর্যন্ত খোলা থাকবে।",
-      "published_at": "10:20:00",
-      "is_read": true
-    },
-    {
-      "id": "n_009",
-      "category": "classes",
-      "title_en": "Assignment posted",
-      "title_bn": "নতুন অ্যাসাইনমেন্ট দেওয়া হয়েছে",
-      "body_en": "A new science assignment is available. Submit it in your next class.",
-      "body_bn": "বিজ্ঞানের নতুন অ্যাসাইনমেন্ট দেওয়া হয়েছে। পরবর্তী ক্লাসে জমা দাও।",
-      "published_at": "12:05:00",
-      "is_read": false
-    },
-    {
-      "id": "n_010",
-      "category": "exams",
-      "title_en": "Results published",
-      "title_bn": "পরীক্ষার ফল প্রকাশিত হয়েছে",
-      "body_en": "The results for the recent quiz are now available from your student portal.",
-      "body_bn": "সাম্প্রতিক কুইজের ফল এখন শিক্ষার্থী পোর্টালে দেখা যাচ্ছে।",
-      "published_at": "13:40:00",
-      "is_read": true
-    },
-    {
-      "id": "n_011",
-      "category": "general",
-      "title_en": "Student ID card collection",
-      "title_bn": "শিক্ষার্থী পরিচয়পত্র সংগ্রহ",
-      "body_en": "New student ID cards can be collected from the office after 2 PM.",
-      "body_bn": "নতুন শিক্ষার্থী পরিচয়পত্র দুপুর ২টার পর অফিস থেকে সংগ্রহ করা যাবে।",
-      "published_at": "14:10:00",
-      "is_read": false
-    },
-    {
-      "id": "n_012",
-      "category": "classes",
-      "title_en": "Science lab schedule",
-      "title_bn": "বিজ্ঞানাগারের সময়সূচি",
-      "body_en": "The science lab session for Class 10 has moved to Wednesday.",
-      "body_bn": "দশম শ্রেণির বিজ্ঞানাগারের ক্লাস বুধবার অনুষ্ঠিত হবে।",
-      "published_at": "15:25:00",
-      "is_read": true
-    }
-  ]
+    "notices":  [
+                    {
+                        "id":  "n_001",
+                        "category":  "classes",
+                        "title_en":  "Class rescheduled",
+                        "title_bn":  "ক্লাসের সময় পরিবর্তন",
+                        "body_en":  "Tomorrow\u0027s Math class moves from 4 PM to 5 PM.",
+                        "body_bn":  "আগামীকালের গণিত ক্লাস বিকেল ৪টার পরিবর্তে ৫টায় শুরু হবে।",
+                        "published_at":  "09:45:00",
+                        "is_read":  false
+                    },
+                    {
+                        "id":  "n_002",
+                        "category":  "general",
+                        "title_en":  "Holiday notice",
+                        "title_bn":  "ছুটির বিজ্ঞপ্তি",
+                        "body_en":  "Classes will be off on Monday for the national holiday.",
+                        "body_bn":  "জাতীয় ছুটির কারণে সোমবার সব ক্লাস বন্ধ থাকবে।",
+                        "published_at":  "11:59:59",
+                        "is_read":  true
+                    },
+                    {
+                        "id":  "n_003",
+                        "category":  "exams",
+                        "title_en":  "Exam reminder",
+                        "title_bn":  "পরীক্ষার অনুস্মারক",
+                        "body_en":  "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+                        "body_bn":  "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থেকো।",
+                        "published_at":  "16:00:01",
+                        "is_read":  false
+                    },
+                    {
+                        "id":  "n_004",
+                        "category":  "general",
+                        "title_en":  "App update available",
+                        "title_bn":  "অ্যাপের নতুন সংস্করণ এসেছে",
+                        "body_en":  "Update the app to get the latest fixes and features.",
+                        "body_bn":  "সর্বশেষ সংশোধন ও নতুন সুবিধা পেতে অ্যাপটি হালনাগাদ করো।",
+                        "published_at":  "17:30:00",
+                        "is_read":  true
+                    },
+                    {
+                        "id":  "n_005",
+                        "category":  "classes",
+                        "title_en":  "Live class recording available",
+                        "title_bn":  "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+                        "body_en":  "Yesterday\u0027s English class recording is now available.",
+                        "body_bn":  "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন দেখা যাবে।",
+                        "published_at":  "19:00:00",
+                        "is_read":  true,
+                        "attachment_url":  "https://example.com/notice/n_005/recording"
+                    },
+                    {
+                        "id":  "n_006",
+                        "category":  "classes",
+                        "title_en":  "New class schedule",
+                        "title_bn":  "নতুন ক্লাসের সময়সূচি",
+                        "body_en":  "The updated class schedule starts next Sunday. Please review your timetable.",
+                        "body_bn":  "হালনাগাদ ক্লাসের সময়সূচি আগামী রবিবার থেকে কার্যকর হবে। সময়সূচিটি দেখে নাও।",
+                        "published_at":  "08:15:00",
+                        "is_read":  false
+                    },
+                    {
+                        "id":  "n_007",
+                        "category":  "exams",
+                        "title_en":  "Registration deadline",
+                        "title_bn":  "নিবন্ধনের শেষ সময়",
+                        "body_en":  "Exam registration closes this Thursday. Submit your form before the deadline.",
+                        "body_bn":  "পরীক্ষার নিবন্ধন এই বৃহস্পতিবার শেষ হবে। শেষ সময়ের আগে ফরম জমা দাও।",
+                        "published_at":  "09:30:00",
+                        "is_read":  false
+                    },
+                    {
+                        "id":  "n_008",
+                        "category":  "general",
+                        "title_en":  "Library hours updated",
+                        "title_bn":  "লাইব্রেরির সময় পরিবর্তন",
+                        "body_en":  "The library will remain open until 6 PM during exam week.",
+                        "body_bn":  "পরীক্ষার সপ্তাহে লাইব্রেরি সন্ধ্যা ৬টা পর্যন্ত খোলা থাকবে।",
+                        "published_at":  "10:20:00",
+                        "is_read":  true
+                    },
+                    {
+                        "id":  "n_009",
+                        "category":  "classes",
+                        "title_en":  "Assignment posted",
+                        "title_bn":  "নতুন অ্যাসাইনমেন্ট দেওয়া হয়েছে",
+                        "body_en":  "A new science assignment is available. Submit it in your next class.",
+                        "body_bn":  "বিজ্ঞানের নতুন অ্যাসাইনমেন্ট দেওয়া হয়েছে। পরবর্তী ক্লাসে জমা দাও।",
+                        "published_at":  "12:05:00",
+                        "is_read":  false
+                    },
+                    {
+                        "id":  "n_010",
+                        "category":  "exams",
+                        "title_en":  "Results published",
+                        "title_bn":  "পরীক্ষার ফল প্রকাশিত হয়েছে",
+                        "body_en":  "The results for the recent quiz are now available from your student portal.",
+                        "body_bn":  "সাম্প্রতিক কুইজের ফল এখন শিক্ষার্থী পোর্টালে দেখা যাচ্ছে।",
+                        "published_at":  "13:40:00",
+                        "is_read":  true,
+                        "attachment_url":  "https://example.com/student-portal/results"
+                    },
+                    {
+                        "id":  "n_011",
+                        "category":  "general",
+                        "title_en":  "Student ID card collection",
+                        "title_bn":  "শিক্ষার্থী পরিচয়পত্র সংগ্রহ",
+                        "body_en":  "New student ID cards can be collected from the office after 2 PM.",
+                        "body_bn":  "নতুন শিক্ষার্থী পরিচয়পত্র দুপুর ২টার পর অফিস থেকে সংগ্রহ করা যাবে।",
+                        "published_at":  "14:10:00",
+                        "is_read":  false
+                    },
+                    {
+                        "id":  "n_012",
+                        "category":  "classes",
+                        "title_en":  "Science lab schedule",
+                        "title_bn":  "বিজ্ঞানাগারের সময়সূচি",
+                        "body_en":  "The science lab session for Class 10 has moved to Wednesday.",
+                        "body_bn":  "দশম শ্রেণির বিজ্ঞানাগারের ক্লাস বুধবার অনুষ্ঠিত হবে।",
+                        "published_at":  "15:25:00",
+                        "is_read":  true
+                    }
+                ]
 }

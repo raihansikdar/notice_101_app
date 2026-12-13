@@ -7,6 +7,7 @@ class NoticeBoardEntity {
     this.bodyEn,
     this.bodyBn,
     this.publishedAt,
+    this.attachmentUrl,
     this.isRead = false,
   });
 
@@ -17,6 +18,7 @@ class NoticeBoardEntity {
   final String? bodyEn;
   final String? bodyBn;
   final String? publishedAt;
+  final String? attachmentUrl;
   final bool isRead;
 
   NoticeBoardEntity copyWith({bool? isRead}) {
@@ -28,6 +30,7 @@ class NoticeBoardEntity {
       bodyEn: bodyEn,
       bodyBn: bodyBn,
       publishedAt: publishedAt,
+      attachmentUrl: attachmentUrl,
       isRead: isRead ?? this.isRead,
     );
   }

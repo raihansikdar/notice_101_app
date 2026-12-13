@@ -30,10 +30,11 @@ class NoticeBoardMockApiInterceptor extends Interceptor {
     final method = options.method.toUpperCase();
     final path = options.path;
     final isNoticeCollection = path == '/notices';
-    final singleReadMatch = RegExp(r'^/notices/([^/]+)/read$').firstMatch(path);
+    final readStatusMatch = RegExp(r'^/notices/([^/]+)/(read|unread)$')
+        .firstMatch(path);
     final isReadAll = path == '/notices/read-all';
 
-    if (!isNoticeCollection && singleReadMatch == null && !isReadAll) {
+    if (!isNoticeCollection && readStatusMatch == null && !isReadAll) {
       handler.next(options);
       return;
     }
@@ -80,7 +81,7 @@ class NoticeBoardMockApiInterceptor extends Interceptor {
         return;
       }
 
-      if (method == 'POST' && (singleReadMatch != null || isReadAll)) {
+      if (method == 'POST' && (readStatusMatch != null || isReadAll)) {
         if (debugFailNextSave) {
           debugFailNextSave = false;
           handler.reject(
@@ -94,8 +95,9 @@ class NoticeBoardMockApiInterceptor extends Interceptor {
         }
       }
 
-      if (method == 'POST' && singleReadMatch != null) {
-        final id = Uri.decodeComponent(singleReadMatch.group(1)!);
+      if (method == 'POST' && readStatusMatch != null) {
+        final id = Uri.decodeComponent(readStatusMatch.group(1)!);
+        final isRead = readStatusMatch.group(2) == 'read';
         final noticeIndex = notices.indexWhere((notice) => notice['id'] == id);
         if (noticeIndex == -1) {
           handler.reject(
@@ -113,12 +115,12 @@ class NoticeBoardMockApiInterceptor extends Interceptor {
           return;
         }
 
-        notices[noticeIndex]['is_read'] = true;
+        notices[noticeIndex]['is_read'] = isRead;
         handler.resolve(
           Response<Map<String, dynamic>>(
             requestOptions: options,
             statusCode: 200,
-            data: {'id': id, 'is_read': true},
+            data: {'id': id, 'is_read': isRead},
           ),
         );
         return;

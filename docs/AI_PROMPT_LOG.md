@@ -20,3 +20,13 @@ The following are the project-related prompts from the implementation conversati
 16. Use the connected Samsung tablet for evidence capture.
 17. Review the doc and tell me what remains and whether the implementation follows it.
 18. Make the shimmer look like the attached reference image (loading, empty, and error states).
+19. Make the empty state match the attached megaphone illustration design.
+20. Extract `_buildEmptyState` into an `EmptyScreenWidget` in the widgets folder.
+21. Use the existing theme code to give the empty-state surface a dark-mode color.
+22. Use `CustomContainerComponent` and `CustomText` throughout the notice board views, and set `maxLines` on custom text.
+23. Add an empty-state preview switch to the drawer so the video can show both the empty state and notice data.
+24. Change selected chip text to white in light and dark themes.
+25. Replace the drawer's red accent with a color from the assignment palette, extend the header color into the top status-bar area, add space under the language button, and allow more lines in the preview text.
+26. Match the save-failure snackbar to the attached dark pill with an orange Retry action; extract it into a separate widget.
+27. Add network-offline handling with the connectivity mixin and app-level connectivity builder, and open Wi-Fi settings from Retry.
+28. Check whether the optional category, swipe/undo, and attachment-chip bonuses are done, then add the missing ones.

@@ -14,6 +14,10 @@ class NoticeBoardUseCase {
     return noticeBoardRepository.markAsRead(id);
   }
 
+  Future<NoticeBoardEntity> markAsUnread(String id) {
+    return noticeBoardRepository.markAsUnread(id);
+  }
+
   Future<int> markAllRead() {
     return noticeBoardRepository.markAllRead();
   }

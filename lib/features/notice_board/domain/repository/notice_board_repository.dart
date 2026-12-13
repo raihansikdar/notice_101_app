@@ -5,5 +5,7 @@ abstract class NoticeBoardRepository {
 
   Future<NoticeBoardEntity> markAsRead(String id);
 
+  Future<NoticeBoardEntity> markAsUnread(String id);
+
   Future<int> markAllRead();
 }

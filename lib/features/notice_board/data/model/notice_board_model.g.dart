@@ -16,6 +16,7 @@ _NoticeBoardModel _$NoticeBoardModelFromJson(Map<String, dynamic> json) =>
       bodyBn: json['body_bn'] as String?,
       publishedAt: json['published_at'] as String?,
       isRead: json['is_read'] as bool?,
+      attachmentUrl: json['attachment_url'] as String?,
     );
 
 Map<String, dynamic> _$NoticeBoardModelToJson(_NoticeBoardModel instance) =>
@@ -28,4 +29,5 @@ Map<String, dynamic> _$NoticeBoardModelToJson(_NoticeBoardModel instance) =>
       'body_bn': instance.bodyBn,
       'published_at': instance.publishedAt,
       'is_read': instance.isRead,
+      'attachment_url': instance.attachmentUrl,
     };

@@ -44,6 +44,13 @@ class NoticeBoardRepositoryImpl implements NoticeBoardRepository {
   }
 
   @override
+  Future<NoticeBoardEntity> markAsUnread(String id) async {
+    final model = await noticeBoardRemoteDataSource.markAsUnread(id);
+    await noticeBoardLocalDataSource.saveReadState(id, false);
+    return model.toEntity();
+  }
+
+  @override
   Future<int> markAllRead() async {
     final notices = await noticeBoardRemoteDataSource.getAllNotices();
     final updatedCount = await noticeBoardRemoteDataSource.markAllRead();
