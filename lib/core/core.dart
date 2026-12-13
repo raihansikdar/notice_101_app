@@ -16,6 +16,7 @@ export 'helper/extension/language_extension.dart';
 
 export 'package:notice_101_app/core/local_storage/local_storage.dart';
 export 'package:notice_101_app/core/utility/common_riverpod/ads/bottom_ads_provider.dart';
+export 'package:notice_101_app/core/utility/common_riverpod/connectivity/connectivity_provider.dart';
 export 'package:notice_101_app/core/constant/app_constant.dart';
 
 export 'package:go_router/go_router.dart';

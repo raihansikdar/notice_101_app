@@ -7,6 +7,8 @@ import 'package:notice_101_app/features/notice_board/presentation/views/widgets/
 import 'package:notice_101_app/features/notice_board/presentation/views/widgets/notice_settings_drawer.dart';
 import 'package:notice_101_app/features/notice_board/presentation/views/widgets/shimmer_widget.dart';
 import 'package:notice_101_app/features/notice_board/presentation/views/widgets/empty_screen_widget.dart';
+import 'package:notice_101_app/features/notice_board/presentation/views/widgets/offline_screen.dart';
+import 'package:notice_101_app/features/notice_board/presentation/views/widgets/notice_save_error_snack_bar.dart';
 
 class NoticeBoardScreen extends ConsumerStatefulWidget {
   const NoticeBoardScreen({super.key});
@@ -39,23 +41,17 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
     if (notice.isUnread) _markNoticeRead(notice.id);
   }
 
+  void _showSaveErrorSnackBar({required VoidCallback onRetry}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(NoticeSaveErrorSnackBar(onRetry: onRetry));
+  }
+
   Future<void> _markNoticeRead(String id) async {
     try {
       await ref.read(noticeBoardProvider.notifier).markAsRead(id);
     } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: CustomText(
-            text: 'notice_board.error.save'.tr(),
-            maxLines: 2,
-          ),
-          action: SnackBarAction(
-            label: 'notice_board.error.retry'.tr(),
-            onPressed: () => _markNoticeRead(id),
-          ),
-        ),
-      );
+      _showSaveErrorSnackBar(onRetry: () => _markNoticeRead(id));
     }
   }
 
@@ -63,19 +59,7 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
     try {
       await ref.read(noticeBoardProvider.notifier).markAllRead();
     } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: CustomText(
-            text: 'notice_board.error.save'.tr(),
-            maxLines: 2,
-          ),
-          action: SnackBarAction(
-            label: 'notice_board.error.retry'.tr(),
-            onPressed: _markAllRead,
-          ),
-        ),
-      );
+      _showSaveErrorSnackBar(onRetry: _markAllRead);
     }
   }
 
@@ -99,27 +83,7 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
   }
 
   Widget _buildErrorState() {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.wifi_off_rounded, size: 36),
-          Gap(10.h),
-          CustomText(
-            text: 'notice_board.error.load'.tr(),
-            maxLines: 2,
-            textAlign: TextAlign.center,
-          ),
-          TextButton(
-            onPressed: _refreshNotices,
-            child: CustomText(
-              text: 'notice_board.error.retry'.tr(),
-              maxLines: 1,
-            ),
-          ),
-        ],
-      ),
-    );
+    return OfflineScreen(onRetry: _refreshNotices);
   }
 
   @override

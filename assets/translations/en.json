@@ -19,7 +19,9 @@
     },
     "error": {
       "load": "Could not load notices.",
-      "save": "Could not save read status.",
+      "load_title": "Couldn't load notices",
+      "connection": "Check your connection and try again.",
+      "save": "Couldn't mark as read",
       "retry": "Retry"
     },
     "empty": {

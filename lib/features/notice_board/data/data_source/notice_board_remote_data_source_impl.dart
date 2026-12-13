@@ -3,9 +3,12 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 
 import '../model/notice_board_model.dart';
+import '../service/internet_connectivity_check_mixin.dart';
 import 'notice_board_remote_data_source.dart';
 
-class NoticeBoardRemoteDataSourceImpl implements NoticeBoardRemoteDataSource {
+class NoticeBoardRemoteDataSourceImpl
+    with InternetConnectivityCheckMixin
+    implements NoticeBoardRemoteDataSource {
   NoticeBoardRemoteDataSourceImpl(this._dio);
 
   final Dio _dio;
@@ -15,6 +18,7 @@ class NoticeBoardRemoteDataSourceImpl implements NoticeBoardRemoteDataSource {
     bool unreadOnly = false,
   }) async {
     try {
+      await internetConnectivityCheck();
       final response = await _dio.get<Map<String, dynamic>>(
         '/notices',
         queryParameters: unreadOnly ? {'filter': 'unread'} : null,
@@ -36,12 +40,14 @@ class NoticeBoardRemoteDataSourceImpl implements NoticeBoardRemoteDataSource {
 
   @override
   Future<int> markAllRead() async {
+    await internetConnectivityCheck();
     final response = await _dio.post<Map<String, dynamic>>('/notices/read-all');
     return response.data?['updated'] as int? ?? 0;
   }
 
   @override
   Future<NoticeBoardModel> markAsRead(String id) async {
+    await internetConnectivityCheck();
     final response = await _dio.post<Map<String, dynamic>>(
       '/notices/${Uri.encodeComponent(id)}/read',
     );

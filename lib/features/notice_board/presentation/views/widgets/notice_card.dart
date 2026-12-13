@@ -49,9 +49,9 @@ class NoticeCard extends StatelessWidget {
     return Material(
       color: context.colors.cardColor,
       borderRadius: BorderRadius.circular(0.r),
-      child: InkWell(
+      child: GestureDetector(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16.r),
+       // borderRadius: BorderRadius.circular(16.r),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: EdgeInsets.all(12.w),
@@ -126,10 +126,11 @@ class NoticeCard extends StatelessWidget {
                 ),
                 CustomText(
                   text: body,
-                  maxLines: null,
+                  maxLines: 10,
                   color: context.colors.textPrimaryColor,
                   fontSize: 14.sp,
                   height: 1.45,
+
                 ),
               ],
             ],

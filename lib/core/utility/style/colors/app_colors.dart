@@ -21,6 +21,8 @@ class AppColors {
   static const Color darkEmptyStateSurfaceColor = Color(0xFF20383E);
   static const Color noticeText = Color(0xFF0F2530);
   static const Color noticeError = Color(0xFFE5484D);
+  static const Color noticeSnackBarBackground = Color(0xFF202838);
+  static const Color noticeSnackBarAction = Color(0xFFFFB547);
 
   // Light theme colors
   static const Color lightBackground = Color(0xFFFFFFFF);
