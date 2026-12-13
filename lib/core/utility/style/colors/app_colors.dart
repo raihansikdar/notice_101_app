@@ -4,7 +4,7 @@ class AppColors {
   AppColors._();
 
   // Brand colors
- // static const Color primary = Color(0xFF006a4e);
+  // static const Color primary = Color(0xFF006a4e);
   static const Color primary = Color(0xFFF44336);
   static const Color green = Color(0xFF3CB64A);
   static const Color red = Color(0xFFC42626);
@@ -23,7 +23,7 @@ class AppColors {
   // Light theme colors
   static const Color lightBackground = Color(0xFFFFFFFF);
   //static const Color lightBackground = Color(0xFFF7F8FA);
-  static const Color lightTextPrimaryColor =  noticeText;
+  static const Color lightTextPrimaryColor = noticeText;
   static const Color lightTextSecondaryColor = Color(0xFF9da5a3);
   static const Color lightButtonBackgroundColor = primary;
   static const Color lightButtonBorderColor = Color(0xFF00563F);
@@ -52,6 +52,4 @@ class AppColors {
   static const Color darkAppbarColor = Color(0xFF121416);
   static const Color darkShadowColor = Color(0x73000000);
   static const Color darkInverseColor = Color(0xFFFFFFFF);
-
-
 }

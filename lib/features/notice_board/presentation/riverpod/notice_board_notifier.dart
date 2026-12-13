@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:notice_101_app/features/notice_board/data/data_source/notice_board_remote_data_source.dart';
 import 'package:notice_101_app/features/notice_board/data/data_source/notice_board_remote_data_source_impl.dart';
+import 'package:notice_101_app/features/notice_board/data/data_source/notice_board_local_data_source.dart';
 import 'package:notice_101_app/features/notice_board/data/repository/notice_board_repository_impl.dart';
 import 'package:notice_101_app/features/notice_board/data/service/notice_board_mock_api_interceptor.dart';
 import 'package:notice_101_app/features/notice_board/domain/entities/notice_board_entities.dart';
@@ -23,9 +24,15 @@ NoticeBoardRemoteDataSource noticeBoardRemoteDataSource(Ref ref) {
 }
 
 @riverpod
+NoticeBoardLocalDataSource noticeBoardLocalDataSource(Ref ref) {
+  return NoticeBoardLocalDataSourceImpl();
+}
+
+@riverpod
 NoticeBoardRepository noticeBoardRepository(Ref ref) {
   return NoticeBoardRepositoryImpl(
     ref.watch(noticeBoardRemoteDataSourceProvider),
+    ref.watch(noticeBoardLocalDataSourceProvider),
   );
 }
 
@@ -47,15 +54,15 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
   Future<void> getNoticeBoardData({bool unreadOnly = false}) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(
-      () => ref
-          .read(noticeBoardUseCaseProvider)
-          .call(unreadOnly: unreadOnly),
+      () => ref.read(noticeBoardUseCaseProvider).call(unreadOnly: unreadOnly),
     );
   }
 
   Future<void> markAsRead(String id) async {
     final currentNotices = state.value;
-    if (currentNotices == null || !_markingReadIds.add(id)) return;
+    if (currentNotices == null || _markingAllRead || !_markingReadIds.add(id)) {
+      return;
+    }
 
     final noticeIndex = currentNotices.indexWhere((notice) => notice.id == id);
     if (noticeIndex == -1 || currentNotices[noticeIndex].isRead) {
@@ -63,7 +70,7 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
       return;
     }
 
-    final previousNotices = currentNotices;
+    final previousIsRead = currentNotices[noticeIndex].isRead;
     state = AsyncData([
       for (final notice in currentNotices)
         if (notice.id == id) notice.copyWith(isRead: true) else notice,
@@ -72,7 +79,14 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
     try {
       await ref.read(noticeBoardUseCaseProvider).markAsRead(id);
     } catch (_) {
-      state = AsyncData(previousNotices);
+      final latestNotices = state.value ?? currentNotices;
+      state = AsyncData([
+        for (final notice in latestNotices)
+          if (notice.id == id)
+            notice.copyWith(isRead: previousIsRead)
+          else
+            notice,
+      ]);
       rethrow;
     } finally {
       _markingReadIds.remove(id);
@@ -81,7 +95,11 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
 
   Future<void> markAllRead() async {
     final currentNotices = state.value;
-    if (currentNotices == null || _markingAllRead) return;
+    if (currentNotices == null ||
+        _markingAllRead ||
+        _markingReadIds.isNotEmpty) {
+      return;
+    }
 
     _markingAllRead = true;
     state = AsyncData(

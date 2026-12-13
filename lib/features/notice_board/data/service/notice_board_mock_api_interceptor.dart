@@ -6,6 +6,17 @@ import 'package:flutter/services.dart';
 
 /// Serves the local notice JSON as a small fake API through Dio.
 class NoticeBoardMockApiInterceptor extends Interceptor {
+  /// Set these from a debug session before triggering the next request.
+  static bool debugFailNextLoad = const bool.fromEnvironment(
+    'NOTICE_FAIL_NEXT_LOAD',
+  );
+  static bool debugFailNextSave = const bool.fromEnvironment(
+    'NOTICE_FAIL_NEXT_SAVE',
+  );
+  static bool debugUseFiveSecondLoadDelay = const bool.fromEnvironment(
+    'NOTICE_LONG_LOADING',
+  );
+
   List<Map<String, dynamic>>? _notices;
   Future<void>? _loadNoticesFuture;
 
@@ -30,8 +41,23 @@ class NoticeBoardMockApiInterceptor extends Interceptor {
       final notices = _notices!;
 
       if (method == 'GET' && isNoticeCollection) {
-        // Keep a short delay so the loading state can be seen during the demo.
-        await Future<void>.delayed(const Duration(milliseconds: 500));
+        final loadDelay = debugUseFiveSecondLoadDelay
+            ? const Duration(seconds: 5)
+            : const Duration(milliseconds: 500);
+        await Future<void>.delayed(loadDelay);
+
+        if (debugFailNextLoad) {
+          debugFailNextLoad = false;
+          handler.reject(
+            DioException(
+              requestOptions: options,
+              type: DioExceptionType.connectionError,
+              message: 'Debug: mock notice load failed once',
+            ),
+          );
+          return;
+        }
+
         final filteredNotices = options.queryParameters['filter'] == 'unread'
             ? notices.where((notice) => notice['is_read'] != true).toList()
             : notices;
@@ -47,6 +73,20 @@ class NoticeBoardMockApiInterceptor extends Interceptor {
           ),
         );
         return;
+      }
+
+      if (method == 'POST' && (singleReadMatch != null || isReadAll)) {
+        if (debugFailNextSave) {
+          debugFailNextSave = false;
+          handler.reject(
+            DioException(
+              requestOptions: options,
+              type: DioExceptionType.connectionError,
+              message: 'Debug: mock notice save failed once',
+            ),
+          );
+          return;
+        }
       }
 
       if (method == 'POST' && singleReadMatch != null) {

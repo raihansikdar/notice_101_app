@@ -11,14 +11,14 @@ export 'package:notice_101_app/core/component/custom_loader/custom_loader_compon
 export 'package:notice_101_app/core/component/custom_text/custom_text.dart';
 export 'package:notice_101_app/core/helper/extension/theme_extension.dart';
 export 'package:notice_101_app/core/utility/style/colors/app_colors.dart';
+
 export 'helper/extension/language_extension.dart';
+
 export 'package:notice_101_app/core/local_storage/local_storage.dart';
-export 'package:notice_101_app/core/utility/common_riverpod/ads/bottom-ads_provider.dart';
+export 'package:notice_101_app/core/utility/common_riverpod/ads/bottom_ads_provider.dart';
 export 'package:notice_101_app/core/constant/app_constant.dart';
 
 export 'package:go_router/go_router.dart';
 export 'package:notice_101_app/config/routes/routes_path.dart';
 
 export 'package:flutter_riverpod/flutter_riverpod.dart';
-
-

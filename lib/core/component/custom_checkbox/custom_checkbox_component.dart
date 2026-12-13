@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -24,7 +23,7 @@ class CustomCheckboxComponent extends StatelessWidget {
     double? size,
     double? borderRadius,
   }) : size = size ?? 15.w,
-        borderRadius = borderRadius ?? 5.r;
+       borderRadius = borderRadius ?? 5.r;
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +35,7 @@ class CustomCheckboxComponent extends StatelessWidget {
     final effectiveBorderRadius = borderRadius ?? 5.0;
 
     return InkWell(
-      onTap: onChanged == null
-          ? null
-          : () => onChanged!(!isChecked),
+      onTap: onChanged == null ? null : () => onChanged!(!isChecked),
       borderRadius: BorderRadius.circular(8.r),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -48,33 +45,22 @@ class CustomCheckboxComponent extends StatelessWidget {
             width: effectiveSize,
             height: effectiveSize,
             decoration: BoxDecoration(
-              color: isChecked
-                  ? effectiveActiveColor
-                  : Colors.transparent,
+              color: isChecked ? effectiveActiveColor : Colors.transparent,
               border: Border.all(
-                color: isChecked
-                    ? effectiveActiveColor
-                    : effectiveBorderColor,
+                color: isChecked ? effectiveActiveColor : effectiveBorderColor,
                 width: 1.5,
               ),
-              borderRadius: BorderRadius.circular(
-                effectiveBorderRadius,
-              ),
+              borderRadius: BorderRadius.circular(effectiveBorderRadius),
             ),
             child: isChecked
                 ? Icon(
-              Icons.check,
-              size: effectiveSize > 6
-                  ? effectiveSize - 6
-                  : 10,
-              color: effectiveCheckColor,
-            )
+                    Icons.check,
+                    size: effectiveSize > 6 ? effectiveSize - 6 : 10,
+                    color: effectiveCheckColor,
+                  )
                 : null,
           ),
-          if (label != null) ...[
-            SizedBox(width: 6.w),
-            label!,
-          ],
+          if (label != null) ...[SizedBox(width: 6.w), label!],
         ],
       ),
     );

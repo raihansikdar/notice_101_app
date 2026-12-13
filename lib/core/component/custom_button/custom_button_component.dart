@@ -46,8 +46,6 @@
 //   }
 // }
 
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:notice_101_app/core/component/custom_text/custom_text.dart';
@@ -98,24 +96,22 @@ class CustomButtonComponent extends StatelessWidget {
         onPressed: onTap,
         style: ElevatedButton.styleFrom(
           padding: EdgeInsets.symmetric(horizontal: 8.w),
-          backgroundColor: backgroundColor ?? context.colors.buttonBackgroundColor,
+          backgroundColor:
+              backgroundColor ?? context.colors.buttonBackgroundColor,
           disabledBackgroundColor: context.colors.disableButtonColor,
           elevation: 8,
           shadowColor: const Color(0x33000000),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
-            side: BorderSide(color: borderColor ?? Colors.transparent)
+            side: BorderSide(color: borderColor ?? Colors.transparent),
           ),
         ),
         child: Padding(
-          padding:  EdgeInsets.symmetric(vertical: padding ??  8.h),
+          padding: EdgeInsets.symmetric(vertical: padding ?? 8.h),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (prefixIcon != null) ...[
-                prefixIcon!,
-                SizedBox(width: 8.w),
-              ],
+              if (prefixIcon != null) ...[prefixIcon!, SizedBox(width: 8.w)],
 
               Flexible(
                 child: CustomText(
@@ -129,10 +125,7 @@ class CustomButtonComponent extends StatelessWidget {
                 ),
               ),
 
-              if (suffixIcon != null) ...[
-                SizedBox(width: 8.w),
-                suffixIcon!,
-              ],
+              if (suffixIcon != null) ...[SizedBox(width: 8.w), suffixIcon!],
             ],
           ),
         ),

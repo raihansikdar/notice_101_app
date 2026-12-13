@@ -5,17 +5,14 @@ class PulsingDotComponent extends StatefulWidget {
   final Color? color;
   final double? size;
 
-  const PulsingDotComponent({
-    super.key,
-    this.color,
-    this.size,
-  });
+  const PulsingDotComponent({super.key, this.color, this.size});
 
   @override
   State<PulsingDotComponent> createState() => _PulsingDotComponentState();
 }
 
-class _PulsingDotComponentState extends State<PulsingDotComponent> with SingleTickerProviderStateMixin {
+class _PulsingDotComponentState extends State<PulsingDotComponent>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 
@@ -27,9 +24,10 @@ class _PulsingDotComponentState extends State<PulsingDotComponent> with SingleTi
       duration: const Duration(milliseconds: 1000),
     )..repeat(reverse: true); // smooth on-off/pulse fade effect
 
-    _animation = Tween<double>(begin: 0.2, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _animation = Tween<double>(
+      begin: 0.2,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override

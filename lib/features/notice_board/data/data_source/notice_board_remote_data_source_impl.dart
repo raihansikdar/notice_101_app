@@ -11,7 +11,9 @@ class NoticeBoardRemoteDataSourceImpl implements NoticeBoardRemoteDataSource {
   final Dio _dio;
 
   @override
-  Future<List<NoticeBoardModel>> getAllNotices({bool unreadOnly = false}) async {
+  Future<List<NoticeBoardModel>> getAllNotices({
+    bool unreadOnly = false,
+  }) async {
     try {
       final response = await _dio.get<Map<String, dynamic>>(
         '/notices',

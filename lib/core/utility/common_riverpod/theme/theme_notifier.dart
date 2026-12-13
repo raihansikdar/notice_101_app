@@ -1,9 +1,8 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/legacy.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:notice_101_app/core/local_storage/local_storage.dart';
 
 class ThemeNotifier extends StateNotifier<ThemeMode> {
-
   ThemeNotifier() : super(LocalStorage.themeMode ?? ThemeMode.light) {
     _loadThemeMode();
   }

@@ -1,5 +1,39 @@
-﻿{
+{
   "app_name": "নোটিশ ১০১",
   "language_english": "ইংরেজি",
-  "language_bangla": "বাংলা"
+  "language_bangla": "বাংলা",
+  "notice_board": {
+    "title": "নোটিশ",
+    "mark_all_read": "সব নোটিশ পড়া হিসেবে চিহ্নিত করুন",
+    "filters": {
+      "all": "সব",
+      "unread": "অপঠিত",
+      "exams": "পরীক্ষা",
+      "classes": "ক্লাস"
+    },
+    "new_badge": "নতুন",
+    "categories": {
+      "classes": "ক্লাস",
+      "exams": "পরীক্ষা",
+      "general": "সাধারণ"
+    },
+    "error": {
+      "load": "নোটিশ লোড করা যায়নি।",
+      "save": "পড়ার অবস্থা সংরক্ষণ করা যায়নি।",
+      "retry": "আবার চেষ্টা করুন"
+    },
+    "empty": {
+      "caught_up": "সব নোটিশ পড়া হয়ে গেছে",
+      "no_notices": "কোনো নোটিশ পাওয়া যায়নি।"
+    }
+  },
+  "settings": {
+    "title": "সেটিংস",
+    "theme": "থিম",
+    "light": "লাইট",
+    "dark": "ডার্ক",
+    "language": "ভাষা",
+    "english": "ইংরেজি",
+    "bangla": "বাংলা"
+  }
 }

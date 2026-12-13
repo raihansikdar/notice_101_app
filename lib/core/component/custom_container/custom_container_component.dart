@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
 class CustomContainerComponent extends StatelessWidget {
   const CustomContainerComponent({
     super.key,
@@ -40,14 +39,14 @@ class CustomContainerComponent extends StatelessWidget {
       onTap: onTap,
       child: Container(
         height: height,
-        width: width ,
+        width: width,
         padding: padding,
         transform: transform ?? Matrix4.translationValues(0, 0, 0),
         alignment: alignment,
         constraints: constraints,
         decoration: BoxDecoration(
           color: backgroundColor ?? Colors.transparent,
-          borderRadius: borderRadius ??  BorderRadius.circular(8.w),
+          borderRadius: borderRadius ?? BorderRadius.circular(8.w),
           border: border,
           gradient: gradient,
           // boxShadow: boxShadow ?? [
@@ -72,7 +71,7 @@ class CustomContainerComponent extends StatelessWidget {
               offset: Offset(0, 1),
               spreadRadius: 0,
             )
-          ],*/
+          ],*/,
         ),
         child: child,
       ),

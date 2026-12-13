@@ -1,16 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:notice_101_app/core/core.dart';
 
-class CustomAppbarComponent extends StatelessWidget implements PreferredSizeWidget{
-  const new({
-    super.key,
-    required this.titleText,
-    this.actions,
-  });
+class CustomAppbarComponent extends StatelessWidget
+    implements PreferredSizeWidget {
+  const new({super.key, required this.titleText, this.actions});
 
   final String titleText;
   final List<Widget>? actions;
-
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);

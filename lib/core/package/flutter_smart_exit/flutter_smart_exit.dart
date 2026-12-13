@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -179,7 +180,8 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
           ],
           Text(
             widget.exitMessage ?? 'Press back again to exit.',
-            style: widget.exitMessageStyle ??
+            style:
+                widget.exitMessageStyle ??
                 const TextStyle(
                   color: Colors.black87,
                   fontSize: 13.0,
@@ -190,7 +192,8 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
       ),
       duration: const Duration(seconds: 2),
       behavior: SnackBarBehavior.floating,
-      width: ((widget.exitMessage ?? 'Press back again to exit.').length * 7.5) +
+      width:
+          ((widget.exitMessage ?? 'Press back again to exit.').length * 7.5) +
           (widget.exitImage != null ? 50.0 : 36.0),
       padding: const EdgeInsets.symmetric(vertical: 11.0, horizontal: 8.0),
       backgroundColor: widget.backgroundColor ?? Colors.white,
@@ -234,7 +237,8 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                     decoration:
                         widget.exitImageContainerDecoration ??
                         BoxDecoration(
-                          color: widget.exitImageBackgroundColor ?? Colors.white,
+                          color:
+                              widget.exitImageBackgroundColor ?? Colors.white,
                           borderRadius: BorderRadius.circular(25),
                           border: Border.all(
                             color: widget.exitImageBorderColor ?? Colors.red,
@@ -259,12 +263,14 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
           ),
           actions: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4.0).copyWith(bottom: 1),
+              padding: const EdgeInsets.symmetric(horizontal: 4.0)
+                  .copyWith(bottom: 1),
               child: Row(
                 children: [
                   Expanded(
                     child: OutlinedButton(
-                      style: widget.cancelButtonStyle ??
+                      style:
+                          widget.cancelButtonStyle ??
                           OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 8),
                             side: BorderSide(
@@ -278,7 +284,8 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                       onPressed: () => Navigator.of(context).pop(),
                       child: Text(
                         widget.cancelButtonText ?? "Cancel",
-                        style: widget.cancelButtonTextStyle ??
+                        style:
+                            widget.cancelButtonTextStyle ??
                             const TextStyle(
                               color: Colors.black,
                               fontWeight: FontWeight.w600,
@@ -289,7 +296,8 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                   const SizedBox(width: 14),
                   Expanded(
                     child: ElevatedButton(
-                      style: widget.exitButtonStyle ??
+                      style:
+                          widget.exitButtonStyle ??
                           ElevatedButton.styleFrom(
                             backgroundColor: Colors.redAccent,
                             elevation: 0,
@@ -303,7 +311,8 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                       },
                       child: Text(
                         widget.exitButtonText ?? "Exit",
-                        style: widget.exitButtonTextStyle ??
+                        style:
+                            widget.exitButtonTextStyle ??
                             const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
@@ -374,14 +383,18 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                 ),
                 const SizedBox(height: 12),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0).copyWith(bottom: 6),
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0)
+                      .copyWith(bottom: 6),
                   child: Row(
                     children: [
                       Expanded(
                         child: OutlinedButton(
-                          style: widget.cancelButtonStyle ??
+                          style:
+                              widget.cancelButtonStyle ??
                               OutlinedButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(vertical: 8),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8,
+                                ),
                                 side: BorderSide(
                                   color: Colors.grey.shade300,
                                   width: 1.2,
@@ -393,7 +406,8 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                           onPressed: () => Navigator.of(context).pop(),
                           child: Text(
                             widget.cancelButtonText ?? "Cancel",
-                            style: widget.cancelButtonTextStyle ??
+                            style:
+                                widget.cancelButtonTextStyle ??
                                 const TextStyle(
                                   color: Colors.black,
                                   fontWeight: FontWeight.w600,
@@ -404,11 +418,14 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                       const SizedBox(width: 14),
                       Expanded(
                         child: ElevatedButton(
-                          style: widget.exitButtonStyle ??
+                          style:
+                              widget.exitButtonStyle ??
                               ElevatedButton.styleFrom(
                                 backgroundColor: Colors.redAccent,
                                 elevation: 0,
-                                padding: const EdgeInsets.symmetric(vertical: 8),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8,
+                                ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(10),
                                 ),
@@ -418,7 +435,8 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                           },
                           child: Text(
                             widget.exitButtonText ?? "Exit",
-                            style: widget.exitButtonTextStyle ??
+                            style:
+                                widget.exitButtonTextStyle ??
                                 const TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold,

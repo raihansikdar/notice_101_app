@@ -26,8 +26,8 @@ class CustomBackground extends StatelessWidget {
     // In dark mode, keep original or subtle white tint
     final Color? tintColor = applyThemeColor
         ? (isDark
-            ? Colors.white.withValues(alpha: 0.15)
-            : context.colors.primaryColor.withValues(alpha: 0.18))
+              ? Colors.white.withValues(alpha: 0.15)
+              : context.colors.primaryColor.withValues(alpha: 0.18))
         : null;
 
     return Container(
@@ -35,7 +35,7 @@ class CustomBackground extends StatelessWidget {
       width: double.infinity,
       height: double.infinity,
       child: Stack(
-       // alignment: Alignment.center,
+        // alignment: Alignment.center,
         children: [
           if (imagePath != null)
             Positioned.fill(
@@ -55,4 +55,3 @@ class CustomBackground extends StatelessWidget {
     );
   }
 }
-

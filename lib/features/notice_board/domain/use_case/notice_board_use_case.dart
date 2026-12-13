@@ -17,5 +17,4 @@ class NoticeBoardUseCase {
   Future<int> markAllRead() {
     return noticeBoardRepository.markAllRead();
   }
-
 }

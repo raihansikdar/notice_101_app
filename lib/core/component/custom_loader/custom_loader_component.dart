@@ -1,4 +1,3 @@
-
 import 'package:notice_101_app/core/core.dart';
 
 /// Rotating app-logo loader for image and content loading states.

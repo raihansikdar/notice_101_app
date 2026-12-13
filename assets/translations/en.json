@@ -1,5 +1,39 @@
-﻿{
+{
   "app_name": "Notice 101",
   "language_english": "English",
-  "language_bangla": "Bangla"
+  "language_bangla": "Bangla",
+  "notice_board": {
+    "title": "Notices",
+    "mark_all_read": "Mark all read",
+    "filters": {
+      "all": "All",
+      "unread": "Unread",
+      "exams": "Exams",
+      "classes": "Classes"
+    },
+    "new_badge": "New",
+    "categories": {
+      "classes": "Classes",
+      "exams": "Exams",
+      "general": "General"
+    },
+    "error": {
+      "load": "Could not load notices.",
+      "save": "Could not save read status.",
+      "retry": "Retry"
+    },
+    "empty": {
+      "caught_up": "You're all caught up",
+      "no_notices": "No notices found."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "language": "Language",
+    "english": "English",
+    "bangla": "Bangla"
+  }
 }

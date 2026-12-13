@@ -17,8 +17,8 @@ void main() async {
     debugPrint = (String? message, {int? wrapWidth}) {};
   }
 
-   await LocalStorage.getThemeMode();
-   await LocalStorage.getLangCode();
+  await LocalStorage.getThemeMode();
+  await LocalStorage.getLangCode();
 
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
@@ -31,13 +31,13 @@ void main() async {
 
       systemNavigationBarContrastEnforced: false,
     ),
-
   );
 
   runApp(
     EasyLocalization(
       supportedLocales: const [Locale('en'), Locale('bn')],
       path: 'assets/translations',
+      startLocale: LocalStorage.appLocal ?? const Locale('en'),
       fallbackLocale: const Locale('en'),
       useOnlyLangCode: true,
       child: const ProviderScope(child: Notice101App()),

@@ -1,6 +1,6 @@
 class RoutesPath {
   RoutesPath._();
- // static const String splashScreen = "/";
+  // static const String splashScreen = "/";
   static const String noticeBoardScreen = "/";
   static const String registrationScreen = "/registration";
   static const String verifyEmailScreen = "/verify_email";
@@ -24,7 +24,4 @@ class RoutesPath {
   static const String privacyPolicyScreen = "/privacyPolicy";
   static const String contactSupportScreen = "/contactSupport";
   static const String cuteRefreshDemoScreen = "/cute_refresh_demo";
-
-
-
 }

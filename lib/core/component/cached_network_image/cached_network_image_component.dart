@@ -1,8 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:notice_101_app/core/component/custom_container/custom_container_component.dart';
-import 'package:notice_101_app/core/component/custom_loader/custom_loader_component.dart';
 import 'package:notice_101_app/core/core.dart';
-import 'package:notice_101_app/core/helper/extension/theme_extension.dart';
 
 class CachedNetworkImageComponent extends StatelessWidget {
   const CachedNetworkImageComponent({

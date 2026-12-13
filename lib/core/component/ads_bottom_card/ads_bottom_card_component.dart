@@ -7,11 +7,7 @@ class AdsBottomCardComponent extends StatelessWidget {
   final VoidCallback? onClose;
   final List<BoxShadow>? boxShadow;
 
-  const AdsBottomCardComponent({
-    super.key,
-    this.onClose,
-    this.boxShadow,
-  });
+  const AdsBottomCardComponent({super.key, this.onClose, this.boxShadow});
 
   @override
   Widget build(BuildContext context) {
@@ -59,13 +55,15 @@ class AdsBottomCardComponent extends StatelessWidget {
               //     width: 1,
               //   ),
               // ),
-              boxShadow: boxShadow ?? [
-                BoxShadow(
-                  color: context.colors.shadowColor,
-                  blurRadius: 5,
-                  offset: const Offset(0, 2),
-                ),
-              ],
+              boxShadow:
+                  boxShadow ??
+                  [
+                    BoxShadow(
+                      color: context.colors.shadowColor,
+                      blurRadius: 5,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
             ),
             alignment: Alignment.center,
             child: CustomText(

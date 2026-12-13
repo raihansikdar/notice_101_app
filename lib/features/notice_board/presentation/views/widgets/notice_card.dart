@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:notice_101_app/core/core.dart';
 
 class NoticeCardData {
@@ -43,14 +44,7 @@ class NoticeCard extends StatelessWidget {
     final isBangla = Localizations.localeOf(context).languageCode == 'bn';
     final title = isBangla ? notice.titleBn : notice.titleEn;
     final body = isBangla ? notice.bodyBn : notice.bodyEn;
-    final category = isBangla
-        ? switch (notice.category) {
-            'classes' => 'ক্লাস',
-            'exams' => 'পরীক্ষা',
-            'general' => 'সাধারণ',
-            _ => notice.category,
-          }
-        : notice.category[0].toUpperCase() + notice.category.substring(1);
+    final category = 'notice_board.categories.${notice.category}'.tr();
 
     return Material(
       color: context.colors.cardColor,
@@ -117,7 +111,7 @@ class NoticeCard extends StatelessWidget {
                   if (isUnread) ...[
                     Gap(8.w),
                     Text(
-                      'New',
+                      'notice_board.new_badge'.tr(),
                       style: TextStyle(
                         color: AppColors.noticePrimary,
                         fontSize: 14.sp,

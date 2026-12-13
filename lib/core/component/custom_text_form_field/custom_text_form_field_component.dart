@@ -56,7 +56,7 @@ class CustomTextFormFieldComponent extends StatelessWidget {
     this.titleTextColor,
     this.titleTextFontSize,
     this.titleTextFontWight,
-    
+
     this.controller,
     this.hintText,
     this.labelText,
@@ -86,8 +86,7 @@ class CustomTextFormFieldComponent extends StatelessWidget {
     this.labelStyle,
     this.textStyle,
 
-    this.textAlign = TextAlign.start, 
-    
+    this.textAlign = TextAlign.start,
   });
 
   @override
@@ -117,12 +116,23 @@ class CustomTextFormFieldComponent extends StatelessWidget {
           focusNode: focusNode,
           textInputAction: textInputAction,
           textAlign: textAlign,
-          style: textStyle ?? TextStyle(fontSize: 12.5.sp, color: context.colors.textPrimaryColor),
+          style:
+              textStyle ??
+              TextStyle(
+                fontSize: 12.5.sp,
+                color: context.colors.textPrimaryColor,
+              ),
           decoration: InputDecoration(
             hintText: hintText,
             labelText: labelText,
 
-            hintStyle: hintStyle ?? TextStyle(color: context.colors.textSecondaryColor, fontSize: 11.5.sp, fontWeight: FontWeight.w400),
+            hintStyle:
+                hintStyle ??
+                TextStyle(
+                  color: context.colors.textSecondaryColor,
+                  fontSize: 11.5.sp,
+                  fontWeight: FontWeight.w400,
+                ),
             labelStyle: labelStyle,
 
             prefixIcon: prefixIcon,
@@ -134,11 +144,8 @@ class CustomTextFormFieldComponent extends StatelessWidget {
             fillColor: fillColor ?? context.colors.backgroundColor,
 
             contentPadding:
-            contentPadding ??
-                EdgeInsets.symmetric(
-                  horizontal: 13.w,
-                  vertical: 9.h,
-                ),
+                contentPadding ??
+                EdgeInsets.symmetric(horizontal: 13.w, vertical: 9.h),
 
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(borderRadius),

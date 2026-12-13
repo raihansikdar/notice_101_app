@@ -62,32 +62,23 @@
 //   final List<NoticeBoardModel> notices;
 // }
 
-
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 part 'notice_board_model.freezed.dart';
 part 'notice_board_model.g.dart';
 
 @freezed
 abstract class NoticeBoardModel with _$NoticeBoardModel {
-  factory NoticeBoardModel(
-      {
-        String? id,
-        String? category,
-        @JsonKey(name: 'title_en')
-        String? titleEn,
-        @JsonKey(name: 'title_bn')
-        String? titleBn,
-        @JsonKey(name: 'body_en')
-        String? bodyEn,
-        @JsonKey(name: 'body_bn')
-        String? bodyBn,
-        @JsonKey(name: 'published_at')
-        String? publishedAt,
-        @JsonKey(name: 'is_read')
-        bool? isRead,
-      }) = _NoticeBoardModel;
+  factory NoticeBoardModel({
+    String? id,
+    String? category,
+    @JsonKey(name: 'title_en') String? titleEn,
+    @JsonKey(name: 'title_bn') String? titleBn,
+    @JsonKey(name: 'body_en') String? bodyEn,
+    @JsonKey(name: 'body_bn') String? bodyBn,
+    @JsonKey(name: 'published_at') String? publishedAt,
+    @JsonKey(name: 'is_read') bool? isRead,
+  }) = _NoticeBoardModel;
 
-
-  factory NoticeBoardModel.fromJson(Map<String,dynamic>json) => _$NoticeBoardModelFromJson(json);
+  factory NoticeBoardModel.fromJson(Map<String, dynamic> json) =>
+      _$NoticeBoardModelFromJson(json);
 }

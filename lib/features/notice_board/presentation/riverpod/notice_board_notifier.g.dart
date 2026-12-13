@@ -98,6 +98,55 @@ final class NoticeBoardRemoteDataSourceProvider
 String _$noticeBoardRemoteDataSourceHash() =>
     r'3671efe1aaa14a0ed3229fbe743a75b4cfed8237';
 
+@ProviderFor(noticeBoardLocalDataSource)
+final noticeBoardLocalDataSourceProvider =
+    NoticeBoardLocalDataSourceProvider._();
+
+final class NoticeBoardLocalDataSourceProvider
+    extends
+        $FunctionalProvider<
+          NoticeBoardLocalDataSource,
+          NoticeBoardLocalDataSource,
+          NoticeBoardLocalDataSource
+        >
+    with $Provider<NoticeBoardLocalDataSource> {
+  NoticeBoardLocalDataSourceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'noticeBoardLocalDataSourceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$noticeBoardLocalDataSourceHash();
+
+  @$internal
+  @override
+  $ProviderElement<NoticeBoardLocalDataSource> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  NoticeBoardLocalDataSource create(Ref ref) {
+    return noticeBoardLocalDataSource(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NoticeBoardLocalDataSource value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NoticeBoardLocalDataSource>(value),
+    );
+  }
+}
+
+String _$noticeBoardLocalDataSourceHash() =>
+    r'bb3f8bcefe6525f7572575855efed47cd0c34fd4';
+
 @ProviderFor(noticeBoardRepository)
 final noticeBoardRepositoryProvider = NoticeBoardRepositoryProvider._();
 
@@ -144,7 +193,7 @@ final class NoticeBoardRepositoryProvider
 }
 
 String _$noticeBoardRepositoryHash() =>
-    r'63701ab3a58cfab8fa6dca87d2fe1f21f5584e21';
+    r'7b699162486c029013e6314444e34750154b28a5';
 
 @ProviderFor(noticeBoardUseCase)
 final noticeBoardUseCaseProvider = NoticeBoardUseCaseProvider._();
@@ -220,7 +269,7 @@ final class NoticeBoardNotifierProvider
 }
 
 String _$noticeBoardNotifierHash() =>
-    r'be36889e8919f44404cb959ceee246e8bbc1e0cf';
+    r'e90d435d0cb1bdb39444452d93134d6a8ccdab42';
 
 abstract class _$NoticeBoardNotifier
     extends $AsyncNotifier<List<NoticeBoardEntity>> {

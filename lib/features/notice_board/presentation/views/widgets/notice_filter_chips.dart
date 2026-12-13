@@ -1,16 +1,19 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:notice_101_app/core/core.dart';
 
 class NoticeFilterChips extends StatelessWidget {
   const NoticeFilterChips({
     required this.selectedFilter,
     required this.onFilterSelected,
+    required this.unreadCount,
     super.key,
   });
 
   final String selectedFilter;
   final ValueChanged<String> onFilterSelected;
+  final int unreadCount;
 
-  static const filters = ['All', 'Unread', 'Exams', 'Classes'];
+  static const filters = ['all', 'unread', 'exams', 'classes'];
 
   @override
   Widget build(BuildContext context) {
@@ -23,9 +26,40 @@ class NoticeFilterChips extends StatelessWidget {
           runSpacing: 4.h,
           children: filters.map((filter) {
             final selected = selectedFilter == filter;
+            final label = filter == 'unread'
+                ? Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text('notice_board.filters.$filter'.tr()),
+                      Gap(6.w),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 7.w,
+                          vertical: 2.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: selected
+                              ? AppColors.whiteColor.withValues(alpha: 0.2)
+                              : AppColors.noticePrimary.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(20.r),
+                        ),
+                        child: Text(
+                          '$unreadCount',
+                          style: TextStyle(
+                            color: selected
+                                ? AppColors.whiteColor
+                                : AppColors.noticePrimary,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                : Text('notice_board.filters.$filter'.tr());
 
             return ChoiceChip(
-              label: Text(filter),
+              label: label,
               selected: selected,
               onSelected: (_) => onFilterSelected(filter),
               showCheckmark: false,
