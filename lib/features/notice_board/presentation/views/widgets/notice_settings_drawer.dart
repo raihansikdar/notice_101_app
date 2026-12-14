@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:notice_101_app/core/core.dart';
 import 'package:notice_101_app/core/component/language_button/language_button_component.dart';
 import 'package:notice_101_app/core/component/sky_theme_toggle_switch/sky_theme_toggle_switch.dart';
-import 'package:notice_101_app/core/utility/common_riverpod/theme/theme_provider.dart';
+import 'package:notice_101_app/core/utility/common_riverpod/theme/theme_notifier.dart';
 
 class NoticeSettingsDrawer extends ConsumerWidget {
   const NoticeSettingsDrawer({

@@ -1,5 +1,5 @@
 import 'package:notice_101_app/core/core.dart';
-import 'package:notice_101_app/core/utility/common_riverpod/theme/theme_provider.dart';
+import 'package:notice_101_app/core/utility/common_riverpod/theme/theme_notifier.dart';
 
 class SkyThemeToggleSwitch extends ConsumerWidget {
   const SkyThemeToggleSwitch({super.key});

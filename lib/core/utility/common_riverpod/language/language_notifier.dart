@@ -1,31 +1,29 @@
 import 'dart:ui';
 
-import 'package:flutter_riverpod/legacy.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:notice_101_app/core/constant/app_constant.dart';
 import 'package:notice_101_app/core/local_storage/local_storage.dart';
 
-class LanguageNotifier extends StateNotifier<Locale> {
-  LanguageNotifier() : super(Locale(AppConstant.defaultLanguage)) {
-    _loadSaveLang();
-  }
+part 'language_notifier.g.dart';
 
-  // void toggleLanguage()async{
-  //   if (state.languageCode == 'en'){
-  //     state = Locale('bn');
-  //   }else{
-  //     state = Locale('en');
-  //   }
-  //
-  //   await LocalStorage.setLangCode(currentLang: state);
-  // }
+@Riverpod(keepAlive: true)
+class LanguageNotifier extends _$LanguageNotifier {
+  @override
+  Locale build() {
+    _loadSavedLanguage();
+    return Locale(AppConstant.defaultLanguage);
+  }
 
   Future<void> changeLanguage(String langCode) async {
     if (state.languageCode == langCode) return;
-    state = Locale(langCode);
-    await LocalStorage.setLangCode(currentLang: state);
+
+    final locale = Locale(langCode);
+    state = locale;
+    await LocalStorage.setLangCode(currentLang: locale);
   }
 
-  Future<void> _loadSaveLang() async {
+  Future<void> _loadSavedLanguage() async {
     await LocalStorage.getLangCode();
     state = LocalStorage.appLocal ?? Locale(AppConstant.defaultLanguage);
   }

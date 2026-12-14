@@ -1,23 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/legacy.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:notice_101_app/core/local_storage/local_storage.dart';
 
-class ThemeNotifier extends StateNotifier<ThemeMode> {
-  ThemeNotifier() : super(LocalStorage.themeMode ?? ThemeMode.light) {
+part 'theme_notifier.g.dart';
+
+@Riverpod(keepAlive: true)
+class ThemeNotifier extends _$ThemeNotifier {
+  @override
+  ThemeMode build() {
     _loadThemeMode();
+    return LocalStorage.themeMode ?? ThemeMode.light;
   }
 
-  void changeTheme() async {
-    if (state == ThemeMode.light) {
-      state = ThemeMode.dark;
-    } else {
-      state = ThemeMode.light;
-    }
+  Future<void> changeTheme() async {
+    final newMode =
+        state == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
 
-    await LocalStorage.setThemeMode(themeMode: state);
+    state = newMode;
+    await LocalStorage.setThemeMode(themeMode: newMode);
   }
 
-  void _loadThemeMode() async {
+  Future<void> _loadThemeMode() async {
     await LocalStorage.getThemeMode();
     state = LocalStorage.themeMode ?? ThemeMode.light;
   }

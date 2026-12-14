@@ -43,19 +43,6 @@ class $AssetsIconsGen {
   List<AssetGenImage> get values => [speckerIocn];
 }
 
-class $AssetsLottieGen {
-  const $AssetsLottieGen();
-
-  /// File path: assets/lottie/red_pulsing_dot.json
-  String get redPulsingDot => 'assets/lottie/red_pulsing_dot.json';
-
-  /// File path: assets/lottie/snack_loading_new.json
-  String get snackLoadingNew => 'assets/lottie/snack_loading_new.json';
-
-  /// List of all assets
-  List<String> get values => [redPulsingDot, snackLoadingNew];
-}
-
 class $AssetsMockGen {
   const $AssetsMockGen();
 
@@ -173,7 +160,6 @@ abstract final class Assets {
   static const $AssetsFontsGen fonts = $AssetsFontsGen();
   static const $AssetsGifGen gif = $AssetsGifGen();
   static const $AssetsIconsGen icons = $AssetsIconsGen();
-  static const $AssetsLottieGen lottie = $AssetsLottieGen();
   static const $AssetsMockGen mock = $AssetsMockGen();
   static const $AssetsTranslationsGen translations = $AssetsTranslationsGen();
 }

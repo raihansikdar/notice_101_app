@@ -5,7 +5,7 @@ import 'package:notice_101_app/core/utility/style/theme/app_theme.dart';
 import 'package:notice_101_app/features/notice_board/presentation/views/widgets/offline_screen.dart';
 
 import '../config/routes/app_routing.dart';
-import '../core/utility/common_riverpod/theme/theme_provider.dart';
+import '../core/utility/common_riverpod/theme/theme_notifier.dart';
 
 import 'package:notice_101_app/core/core.dart';
 
