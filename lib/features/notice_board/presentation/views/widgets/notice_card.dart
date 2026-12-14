@@ -138,7 +138,7 @@ class NoticeCard extends StatelessWidget {
                 ),
                 CustomText(
                   text: body,
-                  maxLines: 10,
+                  maxLines: 50,
                   color: context.colors.textPrimaryColor,
                   fontSize: 14.sp,
                   height: 1.45,

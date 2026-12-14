@@ -12,29 +12,29 @@ class EmptyScreenWidget extends StatelessWidget {
     return Center(
       child: isUnreadFilter
           ? Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CustomContainerComponent(
-                  width: 96.w,
-                  height: 96.w,
-                  backgroundColor: context.colors.emptyStateSurfaceColor,
-                  borderRadius: BorderRadius.circular(999.r),
-                  child: Padding(
-                    padding: EdgeInsets.all(8.w),
-                    child: Image.asset(Assets.icons.speckerIocn.path),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CustomContainerComponent(
+                    width: 96.w,
+                    height: 96.w,
+                    backgroundColor: context.colors.emptyStateSurfaceColor,
+                    borderRadius: BorderRadius.circular(999.r),
+                    child: Padding(
+                      padding: EdgeInsets.all(8.w),
+                      child: Image.asset(Assets.icons.speckerIocn.path),
+                    ),
                   ),
-                ),
-                Gap(12.h),
-                CustomText(
+                  Gap(12.h),
+                  CustomText(
                     text: 'notice_board.empty.caught_up'.tr(),
                     maxLines: 2,
                     color: context.colors.textSecondaryColor,
                     fontWeight: FontWeight.w600,
                   ),
-              ],
-            ),
-          )
+                ],
+              ),
+            )
           : Column(
               mainAxisSize: MainAxisSize.min,
               children: [
