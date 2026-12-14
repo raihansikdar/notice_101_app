@@ -1,7 +1,10 @@
 import 'dart:async';
 
+import 'package:easy_localization/easy_localization.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:notice_101_app/gen/assets.gen.dart';
 
 /// Defines the type of exit confirmation UI.
 ///
@@ -102,14 +105,12 @@ class FlutterSmartExit extends StatefulWidget {
 }
 
 class _FlutterSmartExitState extends State<FlutterSmartExit> {
-  static const String _packageName = 'flutter_smart_exit';
-  static const String _defaultExitGifPath = 'gif/exit.gif';
+  static final String _defaultExitGifPath = Assets.gif.exit.path;
 
   Widget _buildExitImage() {
     return widget.exitImage ??
         Image.asset(
           _defaultExitGifPath,
-          package: _packageName,
           fit: BoxFit.contain,
         );
   }
@@ -179,7 +180,7 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
             const SizedBox(width: 6.0),
           ],
           Text(
-            widget.exitMessage ?? 'Press back again to exit.',
+            widget.exitMessage ?? 'exit.back_press_message'.tr(),
             style:
             widget.exitMessageStyle ??
                 const TextStyle(
@@ -193,7 +194,7 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
       duration: const Duration(seconds: 2),
       behavior: SnackBarBehavior.floating,
       width:
-      ((widget.exitMessage ?? 'Press back again to exit.').length * 7.5) +
+      ((widget.exitMessage ?? 'exit.back_press_message'.tr()).length * 7.5) +
           (widget.exitImage != null ? 50.0 : 36.0),
       padding: const EdgeInsets.symmetric(vertical: 11.0, horizontal: 8.0),
       backgroundColor: widget.backgroundColor ?? Colors.white,
@@ -249,7 +250,7 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                   ),
                   SizedBox(height: size.height * 0.010),
                   Text(
-                    widget.exitMessage ?? "Are you ready to exit ?",
+                    widget.exitMessage ?? 'exit.confirm_message'.tr(),
                     style:
                     widget.exitMessageStyle ??
                         const TextStyle(
@@ -283,7 +284,7 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                           ),
                       onPressed: () => Navigator.of(context).pop(),
                       child: Text(
-                        widget.cancelButtonText ?? "Cancel",
+                        widget.cancelButtonText ?? 'exit.cancel'.tr(),
                         style:
                         widget.cancelButtonTextStyle ??
                             const TextStyle(
@@ -310,7 +311,7 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                         SystemNavigator.pop();
                       },
                       child: Text(
-                        widget.exitButtonText ?? "Exit",
+                        widget.exitButtonText ?? 'exit.exit'.tr(),
                         style:
                         widget.exitButtonTextStyle ??
                             const TextStyle(
@@ -373,7 +374,7 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                 ),
                 SizedBox(height: size.width > 550 ? 10 : 15),
                 Text(
-                  widget.exitMessage ?? "Are you ready to exit ?",
+                  widget.exitMessage ?? 'exit.confirm_message'.tr(),
                   style:
                   widget.exitMessageStyle ??
                       TextStyle(
@@ -405,7 +406,7 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                               ),
                           onPressed: () => Navigator.of(context).pop(),
                           child: Text(
-                            widget.cancelButtonText ?? "Cancel",
+                            widget.cancelButtonText ?? 'exit.cancel'.tr(),
                             style:
                             widget.cancelButtonTextStyle ??
                                 const TextStyle(
@@ -434,7 +435,7 @@ class _FlutterSmartExitState extends State<FlutterSmartExit> {
                             SystemNavigator.pop();
                           },
                           child: Text(
-                            widget.exitButtonText ?? "Exit",
+                            widget.exitButtonText ?? 'exit.exit'.tr(),
                             style:
                             widget.exitButtonTextStyle ??
                                 const TextStyle(

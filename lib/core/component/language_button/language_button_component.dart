@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:notice_101_app/core/core.dart';
-import 'package:notice_101_app/core/utility/common_riverpod/language/language_provider.dart';
+import 'package:notice_101_app/core/utility/common_riverpod/language/language_notifier.dart';
 
 class LanguageButton extends ConsumerWidget {
   const LanguageButton({super.key});

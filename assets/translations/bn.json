@@ -50,5 +50,11 @@
     "empty_state_preview": "খালি অবস্থা প্রিভিউ",
     "empty_state_preview_on": "খালি অবস্থা দেখানো হচ্ছে",
     "empty_state_preview_off": "খালি অবস্থা দেখতে সুইচ চালু করুন"
+  },
+  "exit": {
+    "confirm_message": "আপনি কি অ্যাপ থেকে বের হতে চান?",
+    "cancel": "বাতিল",
+    "exit": "বের হোন",
+    "back_press_message": "বের হতে আবার ব্যাক বাটন চাপুন।"
   }
 }

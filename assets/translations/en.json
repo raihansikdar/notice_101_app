@@ -50,5 +50,11 @@
     "empty_state_preview": "Empty-state preview",
     "empty_state_preview_on": "Empty state is showing",
     "empty_state_preview_off": "Switch on to show empty state"
+  },
+  "exit": {
+    "confirm_message": "Are you ready to exit?",
+    "cancel": "Cancel",
+    "exit": "Exit",
+    "back_press_message": "Press back again to exit."
   }
 }

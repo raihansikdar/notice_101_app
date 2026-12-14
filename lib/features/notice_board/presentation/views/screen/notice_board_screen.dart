@@ -13,7 +13,7 @@ import 'package:notice_101_app/features/notice_board/presentation/views/widgets/
 
 import 'dart:async';
 
-import '../../../../../core/component/smart_exit/flutter_smart_exit.dart';
+import '../../../../../core/component/flutter_smart_exit/flutter_smart_exit.dart';
 
 class NoticeBoardScreen extends ConsumerStatefulWidget {
   const NoticeBoardScreen({super.key});
@@ -163,6 +163,8 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
       ),
       body: FlutterSmartExit(
         exitType: ExitType.bottomSheetExit,
+        backgroundColor: context.colors.cardColor,
+        cancelButtonTextStyle: TextStyle(color: context.colors.textPrimaryColor),
         child: Column(
           children: [
             NoticeFilterChips(
