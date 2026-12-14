@@ -101,9 +101,11 @@ class NoticeCard extends StatelessWidget {
                           color: isUnread
                               ? context.colors.textPrimaryColor
                               : context.colors.textSecondaryColor,
-                          fontSize: 16.sp,
+                          fontSize: 15.sp,
                           height: 1.2,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: isUnread
+                              ? FontWeight.w600
+                              : FontWeight.w500,
                         ),
                         Gap(3.h),
                         CustomText(
@@ -111,7 +113,7 @@ class NoticeCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           color: context.colors.textSecondaryColor,
-                          fontSize: 14.sp,
+                          fontSize: 13.sp,
                         ),
                       ],
                     ),
@@ -122,8 +124,8 @@ class NoticeCard extends StatelessWidget {
                       text: 'notice_board.new_badge'.tr(),
                       maxLines: 1,
                       color: AppColors.noticePrimary,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
                     ),
                   ],
                 ],

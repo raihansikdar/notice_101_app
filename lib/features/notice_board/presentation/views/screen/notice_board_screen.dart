@@ -13,6 +13,8 @@ import 'package:notice_101_app/features/notice_board/presentation/views/widgets/
 
 import 'dart:async';
 
+import '../../../../../core/component/smart_exit/flutter_smart_exit.dart';
+
 class NoticeBoardScreen extends ConsumerStatefulWidget {
   const NoticeBoardScreen({super.key});
 
@@ -159,130 +161,133 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          NoticeFilterChips(
-            selectedFilter: _selectedFilter,
-            unreadCount: unreadCount,
-            onFilterSelected: (filter) =>
-                setState(() => _selectedFilter = filter),
-          ),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: _refreshNotices,
-              child: noticesState.when(
-                loading: () => CustomScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  slivers: [
-                    SliverFillRemaining(
-                      hasScrollBody: true,
-                      child: const ShimmerWidget(),
-                    ),
-                  ],
-                ),
-                error: (error, stackTrace) => CustomScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  slivers: [
-                    SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: _buildErrorState(),
-                    ),
-                  ],
-                ),
-                data: (notices) {
-                  final cardData = notices
-                      .asMap()
-                      .entries
-                      .map((entry) => _toCardData(entry.value, entry.key))
-                      .where((notice) {
-                        if (_swipedNoticeIds.contains(notice.id)) return false;
-                        switch (_selectedFilter) {
-                          case 'unread':
-                            return notice.isUnread;
-                          case 'exams':
-                            return notice.category.toLowerCase() == 'exams';
-                          case 'classes':
-                            return notice.category.toLowerCase() == 'classes';
-                          default:
-                            return true;
-                        }
-                      })
-                      .toList();
+      body: FlutterSmartExit(
+        exitType: ExitType.bottomSheetExit,
+        child: Column(
+          children: [
+            NoticeFilterChips(
+              selectedFilter: _selectedFilter,
+              unreadCount: unreadCount,
+              onFilterSelected: (filter) =>
+                  setState(() => _selectedFilter = filter),
+            ),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: _refreshNotices,
+                child: noticesState.when(
+                  loading: () => CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverFillRemaining(
+                        hasScrollBody: true,
+                        child: const ShimmerWidget(),
+                      ),
+                    ],
+                  ),
+                  error: (error, stackTrace) => CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: _buildErrorState(),
+                      ),
+                    ],
+                  ),
+                  data: (notices) {
+                    final cardData = notices
+                        .asMap()
+                        .entries
+                        .map((entry) => _toCardData(entry.value, entry.key))
+                        .where((notice) {
+                          if (_swipedNoticeIds.contains(notice.id)) return false;
+                          switch (_selectedFilter) {
+                            case 'unread':
+                              return notice.isUnread;
+                            case 'exams':
+                              return notice.category.toLowerCase() == 'exams';
+                            case 'classes':
+                              return notice.category.toLowerCase() == 'classes';
+                            default:
+                              return true;
+                          }
+                        })
+                        .toList();
 
-                  if (cardData.isEmpty) {
+                    if (cardData.isEmpty) {
+                      return CustomScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        slivers: [
+                          SliverFillRemaining(
+                            hasScrollBody: false,
+                            child: EmptyScreenWidget(
+                              isUnreadFilter: _selectedFilter == 'unread',
+                            ),
+                          ),
+                        ],
+                      );
+                    }
+
                     return CustomScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
                       slivers: [
-                        SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: EmptyScreenWidget(
-                            isUnreadFilter: _selectedFilter == 'unread',
+                        SliverPadding(
+                          padding: EdgeInsets.fromLTRB(
+                            16.w,
+                            0,
+                            16.w,
+                            MediaQuery.of(context).padding.bottom + 32.h,
+                          ),
+                          sliver: SliverList(
+                            delegate: SliverChildBuilderDelegate((
+                              context,
+                              index,
+                            ) {
+                              if (index.isOdd) return Gap(10.h);
+                              final notice = cardData[index ~/ 2];
+                              return Dismissible(
+                                key: ValueKey('notice-swipe-${notice.id}'),
+                                direction: notice.isUnread
+                                    ? DismissDirection.startToEnd
+                                    : DismissDirection.endToStart,
+                                background: CustomContainerComponent(
+                                  alignment: Alignment.centerLeft,
+                                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                                  backgroundColor: AppColors.noticePrimary,
+                                  borderRadius: BorderRadius.circular(16.r),
+                                  child: const Icon(
+                                    Icons.mark_email_read_outlined,
+                                    color: AppColors.whiteColor,
+                                  ),
+                                ),
+                                secondaryBackground: CustomContainerComponent(
+                                  alignment: Alignment.centerRight,
+                                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                                  backgroundColor: AppColors.noticePrimary,
+                                  borderRadius: BorderRadius.circular(16.r),
+                                  child: const Icon(
+                                    Icons.mark_email_unread_outlined,
+                                    color: AppColors.whiteColor,
+                                  ),
+                                ),
+                                onDismissed: (_) => _handleNoticeSwipe(notice),
+                                child: NoticeCard(
+                                  notice: notice,
+                                  isUnread: notice.isUnread,
+                                  isExpanded: _expandedNoticeId == notice.id,
+                                  onTap: () => _openNotice(notice),
+                                ),
+                              );
+                            }, childCount: cardData.length * 2 - 1),
                           ),
                         ),
                       ],
                     );
-                  }
-
-                  return CustomScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    slivers: [
-                      SliverPadding(
-                        padding: EdgeInsets.fromLTRB(
-                          16.w,
-                          0,
-                          16.w,
-                          MediaQuery.of(context).padding.bottom + 32.h,
-                        ),
-                        sliver: SliverList(
-                          delegate: SliverChildBuilderDelegate((
-                            context,
-                            index,
-                          ) {
-                            if (index.isOdd) return Gap(10.h);
-                            final notice = cardData[index ~/ 2];
-                            return Dismissible(
-                              key: ValueKey('notice-swipe-${notice.id}'),
-                              direction: notice.isUnread
-                                  ? DismissDirection.startToEnd
-                                  : DismissDirection.endToStart,
-                              background: CustomContainerComponent(
-                                alignment: Alignment.centerLeft,
-                                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                                backgroundColor: AppColors.noticePrimary,
-                                borderRadius: BorderRadius.circular(16.r),
-                                child: const Icon(
-                                  Icons.mark_email_read_outlined,
-                                  color: AppColors.whiteColor,
-                                ),
-                              ),
-                              secondaryBackground: CustomContainerComponent(
-                                alignment: Alignment.centerRight,
-                                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                                backgroundColor: AppColors.noticePrimary,
-                                borderRadius: BorderRadius.circular(16.r),
-                                child: const Icon(
-                                  Icons.mark_email_unread_outlined,
-                                  color: AppColors.whiteColor,
-                                ),
-                              ),
-                              onDismissed: (_) => _handleNoticeSwipe(notice),
-                              child: NoticeCard(
-                                notice: notice,
-                                isUnread: notice.isUnread,
-                                isExpanded: _expandedNoticeId == notice.id,
-                                onTap: () => _openNotice(notice),
-                              ),
-                            );
-                          }, childCount: cardData.length * 2 - 1),
-                        ),
-                      ),
-                    ],
-                  );
-                },
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

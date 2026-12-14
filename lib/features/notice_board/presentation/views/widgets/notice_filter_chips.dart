@@ -37,8 +37,8 @@ class NoticeFilterChips extends StatelessWidget {
                         text: 'notice_board.filters.$filter'.tr(),
                         maxLines: 1,
                         color: labelColor,
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w500,
                       ),
                       Gap(6.w),
                       CustomContainerComponent(
@@ -56,8 +56,8 @@ class NoticeFilterChips extends StatelessWidget {
                           color: selected
                               ? AppColors.whiteColor
                               : AppColors.noticePrimary,
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w700,
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ],
@@ -66,8 +66,8 @@ class NoticeFilterChips extends StatelessWidget {
                     text: 'notice_board.filters.$filter'.tr(),
                     maxLines: 1,
                     color: labelColor,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w500,
                   );
 
             return ChoiceChip(
@@ -79,8 +79,8 @@ class NoticeFilterChips extends StatelessWidget {
                 color: selected
                     ? AppColors.whiteColor
                     : context.colors.textSecondaryColor,
-                fontWeight: FontWeight.w600,
-                fontSize: 14.sp,
+                fontWeight: FontWeight.w500,
+                fontSize: 13.sp,
               ),
               selectedColor: AppColors.noticePrimary,
               backgroundColor: context.colors.cardColor,
