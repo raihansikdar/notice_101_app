@@ -16,7 +16,9 @@
     "swipe": {
       "marked_read": "Notice marked as read",
       "marked_unread": "Notice marked as unread",
-      "undo": "Undo"
+      "undo": "Undo",
+      "mark_as_read": "Mark as read",
+      "mark_as_unread": "Mark as unread"
     },
     "categories": {
       "classes": "Classes",

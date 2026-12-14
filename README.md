@@ -1,6 +1,82 @@
 # Notice 101
 
-A Flutter notice board demo with bilingual sample notices, unread filters, inline notice expansion, and read-state updates.
+A bilingual Flutter notice board app with English and Bangla notices, category filters, theme and language controls, and persistent read-state updates. It uses a local JSON-backed mock API, so the app can be run without a production server or API credentials.
+
+## Architecture
+
+The project uses a **feature-first Clean Architecture** structure. Notice board code is grouped by feature and separated into three layers:
+
+| Layer | Responsibility | Main code |
+| --- | --- | --- |
+| Presentation | Screens, widgets, UI state and user actions | `presentation/views`, `presentation/riverpod` |
+| Domain | Notice entities, repository contracts and use cases | `domain/entities`, `domain/repository`, `domain/use_case` |
+| Data | Models, mapping, repository implementation, local/remote data sources and mock API | `data/model`, `data/repository`, `data/data_source`, `data/service` |
+
+Riverpod providers wire the data sources, repository, use case and `NoticeBoardNotifier`. The notifier exposes asynchronous screen state and applies optimistic read updates with rollback on failure. A Dio interceptor serves `assets/mock/notices.json` as a mock API. `SharedPreferences` keeps read flags and app preferences on the device.
+
+## Packages
+
+### App dependencies
+
+| Package | Use |
+| --- | --- |
+| `flutter_riverpod`, `riverpod_annotation` | State management and generated providers for dependency wiring |
+| `dio` | HTTP client used by the remote data source and mock API interceptor |
+| `easy_localization`, `flutter_localizations` | English and Bangla UI localization |
+| `go_router` | App routing |
+| `connectivity_plus`, `app_settings` | Connectivity status and opening system settings from the offline flow |
+| `shared_preferences` | Persist notice read states, theme and language preferences |
+| `freezed_annotation`, `json_annotation` | Immutable data model and JSON serialization annotations |
+| `flutter_screenutil`, `gap` | Responsive sizing and layout spacing |
+| `text_component` | Shared `CustomText` rendering |
+| `shimmer` | Loading skeletons |
+| `url_launcher` | Open notice attachment links outside the app |
+
+### Development and generation
+
+| Package | Use |
+| --- | --- |
+| `build_runner`, `riverpod_generator` | Generate Riverpod providers |
+| `freezed`, `json_serializable` | Generate immutable model and JSON serialization code |
+| `flutter_gen_runner` | Generate asset references |
+| `flutter_lints` | Dart and Flutter lint rules |
+| `flutter_test` | Flutter test SDK support |
+
+Additional optional packages declared in `pubspec.yaml` are `animated_theme_switcher`, `cached_network_image`, `cupertino_icons`, `flutter_gen`, `flutter_svg`, and `pretty_dio_clean_logger`. The current notice board screens do not directly call these packages.
+
+## Screenshots
+
+Fresh captures from the app running on a Moto G85 phone. Select a screenshot to open the full-size image.
+
+### Notice list and filter buttons
+
+| All notices | Unread | Exams | Classes |
+| --- | --- | --- | --- |
+| <a href="docs/evidence/01-all-notices-english-light.png"><img src="docs/evidence/01-all-notices-english-light.png" alt="All notices, English, light theme" width="180"></a> | <a href="docs/evidence/06-filter-unread.png"><img src="docs/evidence/06-filter-unread.png" alt="Unread filter selected" width="180"></a> | <a href="docs/evidence/07-filter-exams.png"><img src="docs/evidence/07-filter-exams.png" alt="Exams filter selected" width="180"></a> | <a href="docs/evidence/08-filter-classes.png"><img src="docs/evidence/08-filter-classes.png" alt="Classes filter selected" width="180"></a> |
+
+### Themes and languages
+
+| English light | English dark | Bangla light | Bangla dark |
+| --- | --- | --- | --- |
+| <a href="docs/evidence/02-settings-english-light.png"><img src="docs/evidence/02-settings-english-light.png" alt="English settings in light theme" width="180"></a> | <a href="docs/evidence/03-settings-english-dark.png"><img src="docs/evidence/03-settings-english-dark.png" alt="English settings in dark theme" width="180"></a> | <a href="docs/evidence/05-settings-bangla-light.png"><img src="docs/evidence/05-settings-bangla-light.png" alt="Bangla settings in light theme" width="180"></a> | <a href="docs/evidence/04-settings-bangla-dark.png"><img src="docs/evidence/04-settings-bangla-dark.png" alt="Bangla settings in dark theme" width="180"></a> |
+
+The notice list is also captured in [Bangla light mode](docs/evidence/09-notices-bangla-light.png) and [English dark mode](docs/evidence/13-notices-english-dark.png).
+
+### Empty state
+
+| Bangla light | Bangla dark | English dark |
+| --- | --- | --- |
+| <a href="docs/evidence/10-empty-state-bangla-light.png"><img src="docs/evidence/10-empty-state-bangla-light.png" alt="Bangla empty state in light theme" width="180"></a> | <a href="docs/evidence/11-empty-state-bangla-dark.png"><img src="docs/evidence/11-empty-state-bangla-dark.png" alt="Bangla empty state in dark theme" width="180"></a> | <a href="docs/evidence/12-empty-state-english-dark.png"><img src="docs/evidence/12-empty-state-english-dark.png" alt="English empty state in dark theme" width="180"></a> |
+
+### Swipe actions, attachments and errors
+
+| Offline light | Offline dark | Mark as unread |
+| --- | --- | --- |
+| <a href="docs/evidence/14-without-internet-light.png"><img src="docs/evidence/14-without-internet-light.png" alt="Offline error in light theme" width="180"></a> | <a href="docs/evidence/15-without-internet-dar.png"><img src="docs/evidence/15-without-internet-dar.png" alt="Offline error in dark theme" width="180"></a> | <a href="docs/evidence/16-optional-make-unread.png"><img src="docs/evidence/16-optional-make-unread.png" alt="Swipe action to mark a notice unread" width="180"></a> |
+
+| Mark as unread snackbar | Mark as read | Expanded notice with attachment |
+| --- | --- | --- |
+| <a href="docs/evidence/17-optional-make-unread-snackbar.png"><img src="docs/evidence/17-optional-make-unread-snackbar.png" alt="Undo snackbar after marking a notice unread" width="180"></a> | <a href="docs/evidence/18-optional-make-read.png"><img src="docs/evidence/18-optional-make-read.png" alt="Swipe action to mark a notice read" width="180"></a> | <a href="docs/evidence/19-attach-link.png"><img src="docs/evidence/19-attach-link.png" alt="Expanded notice with an attachment link" width="180"></a> |
 
 ## Run the app
 
@@ -100,4 +176,4 @@ The main prompts that shaped development and review are listed below in chronolo
 
 ## Evidence
 
-The current captures in [docs/evidence](docs/evidence) were made on the Samsung tablet: all notices, settings drawer, dark theme, English drawer, loading skeleton, and load error. The walkthrough file is 10.4 seconds. Captures for the expanded notice and the Unread “You're all caught up” empty state, plus a full 30-second recording, still need to be made on a connected device.
+The screenshots above were captured from the app running on a connected Moto G85 phone. The gallery includes notice filters, theme and language settings, English and Bangla lists, empty states, swipe/read actions, attachments, and offline error screens. The existing `notice101-walkthrough.mp4` is a separate 10.4-second recording.

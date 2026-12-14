@@ -254,9 +254,24 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
                                   padding: EdgeInsets.symmetric(horizontal: 20.w),
                                   backgroundColor: AppColors.noticePrimary,
                                   borderRadius: BorderRadius.circular(16.r),
-                                  child: const Icon(
-                                    Icons.mark_email_read_outlined,
-                                    color: AppColors.whiteColor,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.mark_email_read_outlined,
+                                        color: AppColors.whiteColor,
+                                        size: 20.sp,
+                                      ),
+                                      Gap(8.w),
+                                      CustomText(
+                                        text: 'notice_board.swipe.mark_as_read'
+                                            .tr(),
+                                        maxLines: 1,
+                                        color: AppColors.whiteColor,
+                                        fontSize: 13.sp,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ],
                                   ),
                                 ),
                                 secondaryBackground: CustomContainerComponent(
@@ -264,9 +279,25 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
                                   padding: EdgeInsets.symmetric(horizontal: 20.w),
                                   backgroundColor: AppColors.noticePrimary,
                                   borderRadius: BorderRadius.circular(16.r),
-                                  child: const Icon(
-                                    Icons.mark_email_unread_outlined,
-                                    color: AppColors.whiteColor,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.mark_email_unread_outlined,
+                                        color: AppColors.whiteColor,
+                                        size: 20.sp,
+                                      ),
+                                      Gap(8.w),
+                                      CustomText(
+                                        text:
+                                            'notice_board.swipe.mark_as_unread'
+                                                .tr(),
+                                        maxLines: 1,
+                                        color: AppColors.whiteColor,
+                                        fontSize: 13.sp,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ],
                                   ),
                                 ),
                                 onDismissed: (_) => _handleNoticeSwipe(notice),
