@@ -4,7 +4,7 @@ A bilingual Flutter notice board app with English and Bangla notices, category f
 
 > [!IMPORTANT]
 > ## 📲 Download Notice 101
-> **[⬇️ Download the Android APK](docs/evidence/notice_101.apk)**
+> **[⬇️ Download the Android APK](https://drive.google.com/uc?export=download&id=1-diTwbCug-fXBc0c7SxOTLX86ORmSUl7)**
 >
 > Download the APK and install it on your Android device.
 
@@ -102,9 +102,7 @@ The notice list is also captured in [Bangla light mode](docs/evidence/09-notices
 
 ## Demo video
 
-<video src="docs/evidence/demo_video.mp4" controls width="640">
-  Your browser does not support embedded video. [Watch the demo video](docs/evidence/demo_video.mp4).
-</video>
+**[▶ Play the demo video on Google Drive](https://drive.google.com/file/d/1AyC7-k-IEJon7AGosF6_6k6Hc9VQ8ge9/view?usp=sharing)**
 
 ## Run the app
 
@@ -204,7 +202,8 @@ The main prompts that shaped development and review are listed below in chronolo
 
 ## Evidence
 
-The screenshots above were captured from the app running on a connected Moto G85 phone. The gallery includes notice filters, theme and language settings, English and Bangla lists, empty states, swipe/read actions, attachments, and offline error screens. The [demo video](docs/evidence/demo_video.mp4) is also embedded above for playback from the README.
+The screenshots above were captured from the app running on a connected Moto G85 phone. The gallery includes notice filters, theme and language settings, English and Bangla lists, empty states, swipe/read actions, attachments, and offline error screens. Use the [demo video link](https://drive.google.com/file/d/1AyC7-k-IEJon7AGosF6_6k6Hc9VQ8ge9/view?usp=sharing) above to play the recording on Google Drive.
+
 
 
 
