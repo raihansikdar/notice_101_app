@@ -26,51 +26,19 @@ class NoticeFilterChips extends StatelessWidget {
           runSpacing: 4.h,
           children: filters.map((filter) {
             final selected = selectedFilter == filter;
+            final isDark = Theme.of(context).brightness == Brightness.dark;
             final labelColor = selected
                 ? AppColors.whiteColor
                 : context.colors.textSecondaryColor;
-            final label = filter == 'unread'
-                ? Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      CustomText(
-                        text: 'notice_board.filters.$filter'.tr(),
-                        maxLines: 1,
-                        color: labelColor,
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      Gap(6.w),
-                      CustomContainerComponent(
-                        backgroundColor: selected
-                            ? AppColors.whiteColor.withValues(alpha: 0.2)
-                            : AppColors.noticePrimary.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(20.r),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 7.w,
-                          vertical: 2.h,
-                        ),
-                        child: CustomText(
-                          text: '$unreadCount',
-                          maxLines: 1,
-                          color: selected
-                              ? AppColors.whiteColor
-                              : AppColors.noticePrimary,
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  )
-                : CustomText(
-                    text: 'notice_board.filters.$filter'.tr(),
-                    maxLines: 1,
-                    color: labelColor,
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w500,
-                  );
+            final label = CustomText(
+              text: 'notice_board.filters.$filter'.tr(),
+              maxLines: 1,
+              color: labelColor,
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w500,
+            );
 
-            return ChoiceChip(
+            final chip = ChoiceChip(
               label: label,
               selected: selected,
               onSelected: (_) => onFilterSelected(filter),
@@ -92,7 +60,45 @@ class NoticeFilterChips extends StatelessWidget {
               shape: const StadiumBorder(),
               materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               visualDensity: VisualDensity.compact,
-              padding: EdgeInsets.symmetric(horizontal: 5.w),
+              padding: EdgeInsets.only(
+                left: 5.w,
+                right: filter == 'unread' ? 15.w : 5.w,
+              ),
+            );
+
+            if (filter != 'unread') return chip;
+
+            return Stack(
+              clipBehavior: Clip.none,
+              children: [
+                chip,
+                Positioned(
+                  top: -7.h,
+                  right: 3.w,
+                  child: CustomContainerComponent(
+                    backgroundColor: selected
+                        ? (isDark
+                              ? AppColors.darkCardColor
+                              : AppColors.whiteColor)
+                        : (isDark
+                              ? AppColors.darkEmptyStateSurfaceColor
+                              : AppColors.lightEmptyStateSurfaceColor),
+                    borderRadius: BorderRadius.circular(20.r),
+                    border: Border.all(color: context.colors.cardBorderColor),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 6.w,
+                      vertical: 1.h,
+                    ),
+                    child: CustomText(
+                      text: '$unreadCount',
+                      maxLines: 1,
+                      color: context.colors.textPrimaryColor,
+                      fontSize: 11.sp,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
             );
           }).toList(),
         ),
