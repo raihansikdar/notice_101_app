@@ -1,4 +1,4 @@
-# Notice 101
+﻿# Notice 101
 
 A bilingual Flutter notice board app with English and Bangla notices, category filters, theme and language controls, and persistent read-state updates. It uses a local JSON-backed mock API, so the app can be run without a production server or API credentials.
 
@@ -77,6 +77,22 @@ The notice list is also captured in [Bangla light mode](docs/evidence/09-notices
 | Mark as unread snackbar | Mark as read | Expanded notice with attachment |
 | --- | --- | --- |
 | <a href="docs/evidence/17-optional-make-unread-snackbar.png"><img src="docs/evidence/17-optional-make-unread-snackbar.png" alt="Undo snackbar after marking a notice unread" width="180"></a> | <a href="docs/evidence/18-optional-make-read.png"><img src="docs/evidence/18-optional-make-read.png" alt="Swipe action to mark a notice read" width="180"></a> | <a href="docs/evidence/19-attach-link.png"><img src="docs/evidence/19-attach-link.png" alt="Expanded notice with an attachment link" width="180"></a> |
+
+### Loading shimmer
+
+| Shimmer in dark theme | Shimmer in light theme |
+| --- | --- |
+| <a href="docs/evidence/20-shammer-dark.png"><img src="docs/evidence/20-shammer-dark.png" alt="Shimmer loading state in dark theme" width="180"></a> | <a href="docs/evidence/21-shammer-light.png"><img src="docs/evidence/21-shammer-light.png" alt="Shimmer loading state in light theme" width="180"></a> |
+
+### All notices in dark theme
+
+| All notices (সব নোটিশ) | Unread (অপঠিত) | Exams (পরীক্ষা) | Classes (ক্লাস) |
+| --- | --- | --- | --- |
+| <a href="docs/evidence/22-all-dark.png"><img src="docs/evidence/22-all-dark.png" alt="All notices in dark theme — সব নোটিশ" width="180"></a> | <a href="docs/evidence/24-filter-unread-dark.png"><img src="docs/evidence/24-filter-unread-dark.png" alt="Unread filter in dark theme — অপঠিত" width="180"></a> | <a href="docs/evidence/25-filter-exam-dar.png"><img src="docs/evidence/25-filter-exam-dar.png" alt="Exams filter in dark theme — পরীক্ষা" width="180"></a> | <a href="docs/evidence/26-filter-class-dark.png"><img src="docs/evidence/26-filter-class-dark.png" alt="Classes filter in dark theme — ক্লাস" width="180"></a> |
+
+### Exit confirmation
+
+<a href="docs/evidence/23-exit.png"><img src="docs/evidence/23-exit.png" alt="Exit confirmation sheet" width="180"></a>
 
 ## Run the app
 
@@ -170,10 +186,13 @@ The main prompts that shaped development and review are listed below in chronolo
 
 ### Review and submission
 
-25. Add these UX requirements: unread notices must be distinguishable without relying on colour; tapping a notice expands it in place and marks it read immediately; the unread count updates immediately; a failed save restores the unread state and offers Retry in a friendly snackbar; support pull-to-refresh and skeleton loading; and show “You're all caught up” when the Unread filter is empty.
+25. Add these UX requirements: unread notices must be distinguishable without relying on colour; tapping a notice expands it in place and marks it read immediately; the unread count updates immediately; a failed save restores the unread state and offers Retry in a friendly snackbar; support pull-to-refresh and skeleton loading; and show â€œYou're all caught upâ€ when the Unread filter is empty.
 26. Set the expanded notice body limit to 50 lines.
 27. Prepare the submission: use a Git repository with at least three meaningful commits, ensure `flutter analyze` is clean and the code is formatted, document how to run the app, key decisions, cut scope, and future work in the README, list AI prompts one by one, and provide screenshots of every screen on one phone plus a 30-second screen recording.
 
 ## Evidence
 
 The screenshots above were captured from the app running on a connected Moto G85 phone. The gallery includes notice filters, theme and language settings, English and Bangla lists, empty states, swipe/read actions, attachments, and offline error screens. The existing `notice101-walkthrough.mp4` is a separate 10.4-second recording.
+
+
+
