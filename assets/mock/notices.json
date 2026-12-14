@@ -48,7 +48,7 @@
                         "body_en":  "Yesterday\u0027s English class recording is now available.",
                         "body_bn":  "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন দেখা যাবে।",
                         "published_at":  "19:00:00",
-                        "is_read":  true,
+                        "is_read":  false,
                         "attachment_url":  "https://example.com/notice/n_005/recording"
                     },
                     {
@@ -99,7 +99,7 @@
                         "body_en":  "The results for the recent quiz are now available from your student portal.",
                         "body_bn":  "সাম্প্রতিক কুইজের ফল এখন শিক্ষার্থী পোর্টালে দেখা যাচ্ছে।",
                         "published_at":  "13:40:00",
-                        "is_read":  true,
+                        "is_read":  false,
                         "attachment_url":  "https://example.com/student-portal/results"
                     },
                     {

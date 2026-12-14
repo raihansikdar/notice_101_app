@@ -1,5 +1,6 @@
-﻿class AppConstant {
+class AppConstant {
   AppConstant._();
 
-  static String defaultLanguage = 'bn';
+  static String defaultLanguage = 'en';
 }
+
