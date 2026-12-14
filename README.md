@@ -2,6 +2,12 @@
 
 A bilingual Flutter notice board app with English and Bangla notices, category filters, theme and language controls, and persistent read-state updates. It uses a local JSON-backed mock API, so the app can be run without a production server or API credentials.
 
+> [!IMPORTANT]
+> ## 📲 Download Notice 101
+> **[⬇️ Download the Android APK](docs/evidence/notice_101.apk)**
+>
+> Download the APK and install it on your Android device.
+
 ## Architecture
 
 The project uses a **feature-first Clean Architecture** structure. Notice board code is grouped by feature and separated into three layers:
@@ -93,6 +99,12 @@ The notice list is also captured in [Bangla light mode](docs/evidence/09-notices
 ### Exit confirmation
 
 <a href="docs/evidence/23-exit.png"><img src="docs/evidence/23-exit.png" alt="Exit confirmation sheet" width="180"></a>
+
+## Demo video
+
+<video src="docs/evidence/demo_video.mp4" controls width="640">
+  Your browser does not support embedded video. [Watch the demo video](docs/evidence/demo_video.mp4).
+</video>
 
 ## Run the app
 
@@ -192,7 +204,9 @@ The main prompts that shaped development and review are listed below in chronolo
 
 ## Evidence
 
-The screenshots above were captured from the app running on a connected Moto G85 phone. The gallery includes notice filters, theme and language settings, English and Bangla lists, empty states, swipe/read actions, attachments, and offline error screens. The existing `notice101-walkthrough.mp4` is a separate 10.4-second recording.
+The screenshots above were captured from the app running on a connected Moto G85 phone. The gallery includes notice filters, theme and language settings, English and Bangla lists, empty states, swipe/read actions, attachments, and offline error screens. The [demo video](docs/evidence/demo_video.mp4) is also embedded above for playback from the README.
+
+
 
 
 
